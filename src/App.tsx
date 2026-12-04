@@ -30,6 +30,6 @@ export default function App({locale}:{locale:Locale}) {
    <section className="about-achievements" aria-labelledby="awards-title"><h3 id="awards-title">{t.recognition}</h3><div className="about-awards">{t.awards.map((a,i)=><div className="about-award" key={i}><p className="award-placement">{a}</p><h4>{t.awardNames[i]}</h4><p className="award-detail">{t.awardsDetail[i]}</p></div>)}</div></section>
   </div>
  </section>
- <section className="contact" id="contact" aria-label={t.nav[2]}><div className="contact-inner"><p className="contact-invitation">{t.contactBody}</p><ContactLinks t={t}/></div></section>
+ <section className="contact" id="contact" aria-label={t.nav[2]}><div className="contact-inner"><h2>{t.nav[2]}</h2><p className="contact-invitation">{t.contactBody}</p><ContactLinks t={t}/></div></section>
  </main><footer className="footer">Trícia Linewberg</footer></>
 }
