@@ -21,7 +21,7 @@ export default function App({locale}:{locale:Locale}) {
  <div className="credibility"><input className="marquee-pause" type="checkbox" id="marquee-pause"/><label className="marquee-control" htmlFor="marquee-pause" title={t.pauseMotion}><span aria-hidden="true">Ⅱ</span><span className="sr-only">{t.pauseMotion}</span></label><div className="marquee-window"><div className="marquee-track">{[0,1].map(copy=><ul key={copy} aria-hidden={copy===1?true:undefined}>{[t.skills[1],t.skills[0],t.skills[6],'React · TypeScript · JavaScript · CSS',t.experience,t.featured,t.skills[3]].map(item=><li key={item}>{item}<span className="marquee-magic" aria-hidden="true">✦</span></li>)}</ul>)}</div></div></div>
  <section className="works" id="projects" aria-labelledby="works-title">
   <div className="works-inner"><div className="section-heading"><h2 id="works-title">{t.works}</h2><p>{t.worksIntro}</p></div>
-  <ProjectList t={t}/></div>
+  <ProjectList t={t} locale={locale}/></div>
  </section>
  <section className="about" id="about" aria-labelledby="about-title">
   <div className="about-inner">
