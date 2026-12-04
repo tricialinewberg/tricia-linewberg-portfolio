@@ -136,3 +136,9 @@
 .marquee-pause:checked + .marquee-control span[aria-hidden]::after{content:'▶';font-size:1rem;}
 .contact .contact-invitation{max-width:720px;margin:0 auto 24px;font-size:1.125rem;line-height:1.6;}
 @media(prefers-reduced-motion:reduce){.marquee-pause,.marquee-control{display:none;}.marquee-track{width:auto;animation:none;}.marquee-track ul{flex-wrap:wrap;justify-content:center;}.marquee-track ul[aria-hidden=true]{display:none;}.marquee-track li{white-space:normal;}}
+
+/* Keep the marquee visually uninterrupted; reveal pause on keyboard focus. */
+.credibility{padding-inline:0;gap:0;}
+.marquee-control{position:absolute;left:12px;z-index:2;opacity:0;pointer-events:none;background:#f8f3ea;}
+.marquee-pause:focus + .marquee-control{opacity:1;pointer-events:auto;}
+.contact .contact-inner h2{font-family:inherit;font-weight:800;font-size:clamp(2.25rem,4.5vw,4rem);line-height:1.12;margin:0 auto 20px;}
