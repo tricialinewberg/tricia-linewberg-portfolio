@@ -36,15 +36,13 @@ export function ProjectList({t,locale}:{t:Copy;locale:Locale}) {
       {([{label:bitcoinLinks[locale].design,url:'https://www.figma.com/design/ymk8mOreSYNOhCAarhuQ6F/?node-id=96-1619'},{label:bitcoinLinks[locale].storybook,url:'https://once-upon-a-bitcoin-storybook.vercel.app/'},{label:bitcoinLinks[locale].github,url:'https://github.com/tricialinewberg/once-upon-a-bitcoin'}]).map(link=><a key={link.url} className="case-link" href={link.url} target="_blank" rel="noopener noreferrer">{link.label}<span aria-hidden="true">↗</span><span className="sr-only"> — {p.name} — {t.newTab}</span></a>)}
      </div>
     </div>
-   </div>:p.id==='assistant-to-the-villain'?<div className="project-link">
-    <a className="project-image" href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`${t.cover} ${p.name} — ${t.viewCase} — ${t.newTab}`}><Asset src={p.image} alt="" fallback={t.missingCover}/></a>
-    <div className="project-copy"><h3 id={`${p.id}-title`}><a href={p.url} target="_blank" rel="noopener noreferrer">{p.name}<span className="sr-only"> — {t.viewCase} — {t.newTab}</span></a></h3><p>{t.descriptions[i]}</p>
-     <div className="project-actions">
-      <a className="case-link" href="https://assistant-to-the-villain-fan-site.vercel.app/" target="_blank" rel="noopener noreferrer">{t.exploreWebsite}<span aria-hidden="true">↗</span><span className="sr-only"> — {p.name} — {t.newTab}</span></a>
-      <a className="case-link" href={p.url} target="_blank" rel="noopener noreferrer">{t.viewCase}<span aria-hidden="true">↗</span><span className="sr-only"> — {p.name} — {t.newTab}</span></a>
-     </div>
-    </div>
-   </div>:<a className="project-link" href={p.url} target="_blank" rel="noopener noreferrer" aria-labelledby={`${p.id}-title ${p.id}-link`}>
+   </div>:p.id==='aquawatch'?<div className="project-link">
+<a className="project-image" href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`${t.cover} ${p.name} — ${t.exploreProject} — ${t.newTab}`}><Asset src={p.image} alt="" fallback={t.missingCover}/></a>
+<div className="project-copy"><p className="project-category">{t.independentConcept}</p><h3 id={`${p.id}-title`}>{p.name}</h3><p>{t.descriptions[i]}</p>
+<a className="case-link" href={p.url} target="_blank" rel="noopener noreferrer">{{'pt-br':'Testar protótipo',en:'Try interactive prototype',es:'Probar prototipo'}[locale]}<span aria-hidden="true">↗</span><span className="sr-only"> — {t.newTab}</span></a>
+<div className="project-actions bitcoin-resources" role="group" aria-label={bitcoinLinks[locale].label}>
+{([{label:bitcoinLinks[locale].design,url:'https://www.figma.com/design/SfCZ282jGtmuRXsWhNgRkk/'},{label:bitcoinLinks[locale].github,url:'https://github.com/tricialinewberg/CaseStudyWearOS'}]).map(link=><a key={link.url} className="case-link" href={link.url} target="_blank" rel="noopener noreferrer">{link.label}<span aria-hidden="true">↗</span><span className="sr-only"> — {p.name} — {t.newTab}</span></a>)}
+</div></div></div>:<a className="project-link" href={p.url} target="_blank" rel="noopener noreferrer" aria-labelledby={`${p.id}-title ${p.id}-link`}>
     <div className="project-image"><Asset src={p.image} alt="" fallback={t.missingCover}/></div>
     <div className="project-copy">{p.id==='ifood-drone'?<p className="project-category">{t.independentConcept}</p>:null}<h3 id={`${p.id}-title`}>{p.name}</h3><p>{t.descriptions[i]}</p><span className="case-link" id={`${p.id}-link`}>{p.id==='ifood-drone'?t.exploreProject:p.id==='sena-pinheiro'?t.exploreWebsite:t.view}<span aria-hidden="true">↗</span><span className="sr-only"> — {t.newTab}</span></span></div>
    </a>}
