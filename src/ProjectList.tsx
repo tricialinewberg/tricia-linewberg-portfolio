@@ -20,6 +20,14 @@ export function ProjectList({t,locale}:{t:Copy;locale:Locale}) {
       {([{label:bitcoinLinks[locale].github,url:'https://github.com/tricialinewberg/SATRAWALLET'},{label:bitcoinLinks[locale].design,url:'https://www.figma.com/design/mlmBUPPxBlezY2NFeIKWrB/'}]).map(link=><a key={link.url} className="case-link" href={link.url} target="_blank" rel="noopener noreferrer">{link.label}<span aria-hidden="true">↗</span><span className="sr-only"> — {p.name} — {t.newTab}</span></a>)}
      </div>
     </div>
+   </div>:p.id==='bitcoin-beauty-school'?<div className="project-link">
+    <a className="project-image" href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`${t.cover} ${p.name} — ${t.viewCase} — ${t.newTab}`}><Asset src={p.image} alt="" fallback={t.missingCover}/></a>
+    <div className="project-copy"><h3 id={`${p.id}-title`}>{p.name}</h3><p>{t.descriptions[i]}</p>
+     <a className="case-link" href={p.url} target="_blank" rel="noopener noreferrer">{t.viewCase}<span aria-hidden="true">↗</span><span className="sr-only"> — {p.name} — {t.newTab}</span></a>
+     <div className="project-actions bitcoin-resources beauty-resources" role="group" aria-label={bitcoinLinks[locale].label}>
+      {([{label:bitcoinLinks[locale].github,url:'https://github.com/tricialinewberg/Bitcoin-Beauty-School'},{label:bitcoinLinks[locale].design,url:'https://www.figma.com/design/8s38gKBjlSFw2vvFAToxmW/'}]).map(link=><a key={link.url} className="case-link" href={link.url} target="_blank" rel="noopener noreferrer">{link.label}<span aria-hidden="true">↗</span><span className="sr-only"> — {p.name} — {t.newTab}</span></a>)}
+     </div>
+    </div>
    </div>:p.id==='once-upon-a-bitcoin'?<div className="project-link">
     <a className="project-image" href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`${t.cover} ${p.name} — ${t.exploreWebsite} — ${t.newTab}`}><Asset src={p.image} alt="" fallback={t.missingCover}/></a>
     <div className="project-copy"><h3 id={`${p.id}-title`}>{p.name}</h3><p>{t.descriptions[i]}</p>
