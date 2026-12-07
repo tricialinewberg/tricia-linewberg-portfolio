@@ -20,9 +20,9 @@ const projectCategories = {
     "es": "UX para wearables · Diseño de producto"
   },
   "ifood-drone": {
-    "pt-br": "Inovação · Estratégia de Produto",
-    "en": "Innovation · Product Strategy",
-    "es": "Innovación · Estrategia de producto"
+    "pt-br": "Inovação de Produto · Service Design · UX/UI",
+    "en": "Product Innovation · Service Design · UX/UI",
+    "es": "Innovación de producto · Diseño de servicios · UX/UI"
   },
   "once-upon-a-bitcoin": {
     "pt-br": "Design System · Design to Code",

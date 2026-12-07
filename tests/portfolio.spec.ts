@@ -45,7 +45,7 @@ for(const locale of ['pt-br','en','es'])for(const width of [320,375,768,1024,128
   const heroBottom=await page.locator('.hero').evaluate(el=>el.getBoundingClientRect().bottom);
   await page.screenshot({path:`work/test-results/hero-${locale}-${width}.png`,fullPage:true,clip:{x:0,y:0,width,height:Math.ceil(heroBottom)}});
   await expect(page.locator('.project-link')).toHaveCount(7);
-  await expect(page.locator('.project h3')).toHaveText(['SATRA Wallet','iFood Drone','Once Upon a Bitcoin','Sena Pinheiro','Bitcoin Beauty School','Avec — Redesign',new RegExp('^Assistant to the Villain')]);
+  await expect(page.locator('.project h3')).toHaveText(['SATRA Wallet','AquaWatch','iFood Drone — Designing the Future of Urban Delivery','Once Upon a Bitcoin','Avec — Redesign','Bitcoin Beauty School','Sena Pinheiro']);
   await expect(page.locator('#projects')).not.toContainText('Lumier');
   await expect(page.locator('#works-title')).toHaveText(copy.works);
   await expect(page.locator('.works .section-heading > p')).toHaveText(copy.worksIntro);
@@ -58,20 +58,24 @@ for(const locale of ['pt-br','en','es'])for(const width of [320,375,768,1024,128
    await expect(destination).toHaveAttribute('target','_blank');
    await expect(destination).toHaveAttribute('rel','noopener noreferrer');
    if(await row.evaluate(el=>el.closest('.project')?.classList.contains('project--ifood-drone'))){
-    await expect(destination).toHaveAttribute('href','https://ifood-drone-conceito.vercel.app/');
+    await expect(destination).toHaveAttribute('href','https://ifood-drone-conceito.vercel.app/?demo=case');
     await expect(destination).toHaveAccessibleName(new RegExp(copy.exploreProject));
-    await expect(row.locator('.project-category')).toHaveText(copy.independentConcept);
+    await expect(row.locator('.project-category')).toHaveText({'pt-br':'Inovação de Produto · Service Design · UX/UI',en:'Product Innovation · Service Design · UX/UI',es:'Innovación de producto · Diseño de servicios · UX/UI'}[locale as Locale]);
     await expect(image).toHaveCSS('object-fit','cover');
    }else if(await row.evaluate(el=>el.closest('.project')?.classList.contains('project--once-upon-a-bitcoin'))){
     await expect(destination).toHaveAttribute('href','https://once-upon-a-bitcoin.vercel.app/');
     await expect(destination).toHaveAccessibleName(new RegExp(copy.exploreWebsite));
-    await expect(row.locator('.project-copy > p')).toHaveText(copy.descriptions[2]);
+    await expect(row.locator('.project-copy > p:not(.project-category)')).toHaveText(copy.descriptions[3]);
     await expect(image).toHaveAttribute('src',route('images/once-upon-a-bitcoin-cover.webp'));
     await expect(image).toHaveCSS('object-fit','contain');
    }else if(await row.evaluate(el=>el.closest('.project')?.classList.contains('project--sena-pinheiro'))){
     await expect(destination).toHaveAttribute('href','https://sena-pinheiro.vercel.app/');
     await expect(destination).toHaveAccessibleName(new RegExp(copy.exploreWebsite));
-    await expect(row.locator('.project-copy > p')).toHaveText(copy.descriptions[3]);
+    await expect(row.locator('.project-copy > p:not(.project-category)')).toHaveText(copy.descriptions[6]);
+    await expect(image).toHaveCSS('object-fit','contain');
+   }else if(await row.evaluate(el=>el.closest('.project')?.classList.contains('project--aquawatch'))){
+    await expect(destination).toHaveAttribute('href','https://tricialinewberg.github.io/CaseStudyWearOS/');
+    await expect(destination).toHaveAccessibleName(new RegExp(copy.exploreProject));
     await expect(image).toHaveCSS('object-fit','contain');
    }else{
     await expect(destination).toHaveAttribute('href',/^https:\/\/www\.behance\.net\/gallery\//);
@@ -119,7 +123,10 @@ for(const locale of ['pt-br','en','es'])for(const width of [320,375,768,1024,128
 }
 test('locale switching preserves section',async({page})=>{await page.goto(route('en/#about'));await page.getByRole('link',{name:'Español',exact:true}).click();await expect(page).toHaveURL(route('es/#about'));await expect(page.locator('html')).toHaveAttribute('lang','es');});
 test('keyboard entry and reduced motion',async({page})=>{await page.emulateMedia({reducedMotion:'reduce'});await page.goto(route('en/'));await page.keyboard.press('Tab');await expect(page.getByRole('link',{name:'Skip to content'})).toBeFocused();expect(await page.evaluate(()=>getComputedStyle(document.documentElement).scrollBehavior)).toBe('auto');});
-test('project rows have visible keyboard focus',async({page})=>{await page.goto(route('en/'));await page.locator('.ticket').focus();await page.keyboard.press('Tab');await expect(page.locator('#marquee-pause')).toBeFocused();await page.keyboard.press('Tab');await expect(page.locator('.project-link').first()).toBeFocused();expect(await page.locator('.project-link').first().evaluate(el=>getComputedStyle(el).outlineStyle)).toBe('solid');await page.keyboard.press('Tab');await expect(page.locator('.project-link').nth(1)).toBeFocused();});
+test('project rows have visible keyboard focus',async({page})=>{
+ await page.goto(route('en/'));await page.locator('.ticket').focus();await page.keyboard.press('Tab');await expect(page.locator('#marquee-pause')).toBeFocused();
+ for(const link of await page.locator('.project a').all()){await page.keyboard.press('Tab');await expect(link).toBeFocused();await expect(link).toHaveCSS('outline-style','solid');}
+});
 test('root defaults to Portuguese and direct locale refreshes work',async({page})=>{
  await page.goto(base);
  await expect(page).toHaveURL(route('pt-br/'));

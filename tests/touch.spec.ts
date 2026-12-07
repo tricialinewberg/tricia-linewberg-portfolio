@@ -42,7 +42,7 @@ for(const width of [320,375,390,430])test(`touch feedback at ${width}px`,async({
  expect(await project.evaluate(el=>el.getAnimations({subtree:true}).filter(a=>a.playState==='running').length)).toBe(0);
  await context.route('https://www.behance.net/**',r=>r.fulfill({body:'Case study destination'}));
  await context.route('https://behance.net/**',r=>r.fulfill({body:'Case study destination'}));
- const popupPromise=page.waitForEvent('popup');await project.locator('a').tap();const popup=await popupPromise;
+ const popupPromise=page.waitForEvent('popup');await project.locator('a.project-image').tap();const popup=await popupPromise;
  expect(popup.url()).toContain('behance.net/');await popup.close();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  expect(errors).toEqual([]);await context.close();
