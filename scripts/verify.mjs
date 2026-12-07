@@ -13,8 +13,11 @@ for(const locale of locales){
  assert.equal(translations[locale].descriptions.length,7);
  for (const url of ['https://www.figma.com/design/ymk8mOreSYNOhCAarhuQ6F/?node-id=96-1619','https://once-upon-a-bitcoin-storybook.vercel.app/','https://github.com/tricialinewberg/once-upon-a-bitcoin']) assert.ok(html.includes(url),'Missing Bitcoin resource: '+url);
  assert.ok(!html.includes('Lumier'));
- const titles=['SATRA Wallet','iFood Drone','Once Upon a Bitcoin','Sena Pinheiro','Bitcoin Beauty School','Avec — Redesign','Assistant to the Villain'];
- const positions=titles.map(title=>html.indexOf(`>${title}${title==='Assistant to the Villain'?'<span':'</h3>'}`));
- assert.ok(positions.every((position,i)=>position>=0&&(i===0||position>positions[i-1])));
+ const expectedIds=['satra-wallet','aquawatch','ifood-drone','once-upon-a-bitcoin','avec-redesign','bitcoin-beauty-school','sena-pinheiro'];
+ const actualIds=[...html.matchAll(/<article class="project project--([^"]+)"/g)].map(match=>match[1]);
+ assert.deepEqual(actualIds,expectedIds,`Unexpected project order in ${locale}`);
+ assert.ok(!html.includes('Assistant to the Villain'),'Retired project must not appear');
+ assert.ok(html.includes('iFood Drone — Designing the Future of Urban Delivery'));
+ assert.ok(html.includes('https://ifood-drone-conceito.vercel.app/?demo=case'));
 }
 console.log('Static content, locale parity, project count and contact checks passed.');
