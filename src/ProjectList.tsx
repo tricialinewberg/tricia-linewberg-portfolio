@@ -15,9 +15,9 @@ const projectCategories = {
     "es": "1.er lugar en Hack4Freedom · App móvil"
   },
   "agrofield": {
-    "pt-br": "Product Design · B2B SaaS · Design System",
-    "en": "Product Design · B2B SaaS · Design System",
-    "es": "Diseño de producto · SaaS B2B · Sistema de diseño"
+    "pt-br": "Product Design · B2B SaaS",
+    "en": "Product Design · B2B SaaS",
+    "es": "Diseño de producto · SaaS B2B"
   },
   "aquawatch": {
     "pt-br": "Wearable UX · Product Design",
