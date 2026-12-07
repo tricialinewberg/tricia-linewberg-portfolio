@@ -12,9 +12,10 @@ for(const locale of locales){
  for(const text of ['ADMIT ONE','mailto:triciaux@gmail.com','rel="noopener noreferrer"','name="description"'])assert.ok(html.includes(text));
  assert.equal(translations[locale].descriptions.length,7);
  for (const url of ['https://www.figma.com/design/ymk8mOreSYNOhCAarhuQ6F/?node-id=96-1619','https://once-upon-a-bitcoin-storybook.vercel.app/','https://github.com/tricialinewberg/once-upon-a-bitcoin']) assert.ok(html.includes(url),'Missing Bitcoin resource: '+url);
+ assert.ok(html.includes('https://www.figma.com/design/m3vodx4bw6YMFY6prJYRWi/'),'Missing iFood Drone Figma link');
  assert.ok(!html.includes('Lumier'));
- const titles=['SATRA Wallet','iFood Drone','Once Upon a Bitcoin','Sena Pinheiro','Bitcoin Beauty School','Avec — Redesign','Assistant to the Villain'];
- const positions=titles.map(title=>html.indexOf(`>${title}${title==='Assistant to the Villain'?'<span':'</h3>'}`));
+ const titles=['SATRA Wallet','AquaWatch','iFood Drone','Once Upon a Bitcoin','Avec — Redesign','Bitcoin Beauty School','Sena Pinheiro'];
+ const positions=titles.map(title=>html.indexOf(`>${title}</h3>`));
  assert.ok(positions.every((position,i)=>position>=0&&(i===0||position>positions[i-1])));
 }
 console.log('Static content, locale parity, project count and contact checks passed.');
