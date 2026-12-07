@@ -14,6 +14,11 @@ const projectCategories = {
     "en": "1st place at Hack4Freedom · Mobile App",
     "es": "1.er lugar en Hack4Freedom · App móvil"
   },
+  "agrofield": {
+    "pt-br": "Product Design · B2B SaaS · Design System",
+    "en": "Product Design · B2B SaaS · Design System",
+    "es": "Diseño de producto · SaaS B2B · Sistema de diseño"
+  },
   "aquawatch": {
     "pt-br": "Wearable UX · Product Design",
     "en": "Wearable UX · Product Design",
@@ -72,6 +77,14 @@ export function ProjectList({t,locale}:{t:Copy;locale:Locale}) {
      <a className="case-link" href={p.url} target="_blank" rel="noopener noreferrer">{t.exploreWebsite}<span aria-hidden="true">↗</span><span className="sr-only"> — {p.name} — {t.newTab}</span></a>
      <div className="project-actions bitcoin-resources" role="group" aria-label={bitcoinLinks[locale].label}>
       {([{label:bitcoinLinks[locale].design,url:'https://www.figma.com/design/ymk8mOreSYNOhCAarhuQ6F/?node-id=96-1619'},{label:bitcoinLinks[locale].storybook,url:'https://once-upon-a-bitcoin-storybook.vercel.app/'},{label:bitcoinLinks[locale].github,url:'https://github.com/tricialinewberg/once-upon-a-bitcoin'}]).map(link=><a key={link.url} className="case-link" href={link.url} target="_blank" rel="noopener noreferrer">{link.label}<span aria-hidden="true">↗</span><span className="sr-only"> — {p.name} — {t.newTab}</span></a>)}
+     </div>
+    </div>
+   </div>:p.id==='agrofield'?<div className="project-link">
+    <a className="project-image" href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`${t.cover} ${p.name} — ${t.exploreProject} — ${t.newTab}`}><Asset src={p.image} alt="" fallback={t.missingCover}/></a>
+    <div className="project-copy"><p className="project-category">{projectCategories[p.id][locale]}</p><h3 id={`${p.id}-title`}>{p.name}</h3><p>{t.descriptions[i]}</p>
+     <a className="case-link" href={p.url} target="_blank" rel="noopener noreferrer">{t.exploreProject}<span aria-hidden="true">↗</span><span className="sr-only"> — {p.name} — {t.newTab}</span></a>
+     <div className="project-actions bitcoin-resources" role="group" aria-label={bitcoinLinks[locale].label}>
+       <a className="case-link" href="https://www.figma.com/design/RkvdVt8YDMc5H7oYUA5c0N/" target="_blank" rel="noopener noreferrer">{bitcoinLinks[locale].design}<span aria-hidden="true">↗</span><span className="sr-only"> — {p.name} — {t.newTab}</span></a>
      </div>
     </div>
    </div>:p.id==='aquawatch'?<div className="project-link">

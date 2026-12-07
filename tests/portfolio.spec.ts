@@ -44,8 +44,8 @@ for(const locale of ['pt-br','en','es'])for(const width of [320,375,768,1024,128
   await page.evaluate(()=>document.fonts.ready);
   const heroBottom=await page.locator('.hero').evaluate(el=>el.getBoundingClientRect().bottom);
   await page.screenshot({path:`work/test-results/hero-${locale}-${width}.png`,fullPage:true,clip:{x:0,y:0,width,height:Math.ceil(heroBottom)}});
-  await expect(page.locator('.project-link')).toHaveCount(7);
-  await expect(page.locator('.project h3')).toHaveText(['SATRA Wallet','AquaWatch','iFood Drone','Once Upon a Bitcoin','Avec — Redesign','Bitcoin Beauty School','Sena Pinheiro']);
+  await expect(page.locator('.project-link')).toHaveCount(8);
+  await expect(page.locator('.project h3')).toHaveText(['SATRA Wallet','AgroField','AquaWatch','iFood Drone','Once Upon a Bitcoin','Avec — Redesign','Bitcoin Beauty School','Sena Pinheiro']);
   await expect(page.locator('#projects')).not.toContainText('Lumier');
   await expect(page.locator('#works-title')).toHaveText(copy.works);
   await expect(page.locator('.works .section-heading > p')).toHaveText(copy.worksIntro);
@@ -64,8 +64,17 @@ for(const locale of ['pt-br','en','es'])for(const width of [320,375,768,1024,128
     await expect(row.locator('.project-actions a')).toHaveAccessibleName(/Figma/);
     await expect(row.locator('.project-actions a')).toHaveAttribute('target','_blank');
     await expect(row.locator('.project-actions a')).toHaveAttribute('rel','noopener noreferrer');
-    await expect(row.locator('.project-copy > p').nth(1)).toHaveText(copy.descriptions[2]);
+    await expect(row.locator('.project-copy > p').nth(1)).toHaveText(copy.descriptions[3]);
     await expect(image).toHaveCSS('object-fit','cover');
+   }else if(await row.evaluate(el=>el.closest('.project')?.classList.contains('project--agrofield'))){
+    await expect(destination).toHaveAttribute('href','https://agrofield-eight.vercel.app/');
+    await expect(destination).toHaveAccessibleName(new RegExp(copy.exploreProject));
+    await expect(row.locator('.project-actions a')).toHaveCount(1);
+    await expect(row.locator('.project-actions a')).toHaveAttribute('href','https://www.figma.com/design/RkvdVt8YDMc5H7oYUA5c0N/');
+    await expect(row.locator('.project-actions a')).toHaveAccessibleName(/Figma/);
+    await expect(row.locator('.project-copy > p').nth(1)).toHaveText(copy.descriptions[1]);
+    await expect(image).toHaveAttribute('src',route('images/agrofield-cover.webp'));
+    await expect(image).toHaveCSS('object-fit','contain');
    }else if(await row.evaluate(el=>el.closest('.project')?.classList.contains('project--aquawatch'))){
     await expect(destination).toHaveAttribute('href','https://tricialinewberg.github.io/CaseStudyWearOS/');
     await expect(row.locator('.project-actions a').first()).toHaveAttribute('href','https://www.figma.com/design/SfCZ282jGtmuRXsWhNgRkk/');
@@ -73,13 +82,13 @@ for(const locale of ['pt-br','en','es'])for(const width of [320,375,768,1024,128
    }else if(await row.evaluate(el=>el.closest('.project')?.classList.contains('project--once-upon-a-bitcoin'))){
     await expect(destination).toHaveAttribute('href','https://once-upon-a-bitcoin.vercel.app/');
     await expect(destination).toHaveAccessibleName(new RegExp(copy.exploreWebsite));
-    await expect(row.locator('.project-copy > p').nth(1)).toHaveText(copy.descriptions[3]);
+    await expect(row.locator('.project-copy > p').nth(1)).toHaveText(copy.descriptions[4]);
     await expect(image).toHaveAttribute('src',route('images/once-upon-a-bitcoin-cover.webp'));
     await expect(image).toHaveCSS('object-fit','contain');
    }else if(await row.evaluate(el=>el.closest('.project')?.classList.contains('project--sena-pinheiro'))){
     await expect(destination).toHaveAttribute('href','https://sena-pinheiro.vercel.app/');
     await expect(destination).toHaveAccessibleName(new RegExp(copy.exploreWebsite));
-    await expect(row.locator('.project-copy > p').nth(1)).toHaveText(copy.descriptions[6]);
+    await expect(row.locator('.project-copy > p').nth(1)).toHaveText(copy.descriptions[7]);
     await expect(image).toHaveCSS('object-fit','contain');
    }else{
     await expect(destination).toHaveAttribute('href',/^https:\/\/www\.behance\.net\/gallery\//);
@@ -127,7 +136,7 @@ for(const locale of ['pt-br','en','es'])for(const width of [320,375,768,1024,128
 }
 test('locale switching preserves section',async({page})=>{await page.goto(route('en/#about'));await page.getByRole('link',{name:'Español',exact:true}).click();await expect(page).toHaveURL(route('es/#about'));await expect(page.locator('html')).toHaveAttribute('lang','es');});
 test('keyboard entry and reduced motion',async({page})=>{await page.emulateMedia({reducedMotion:'reduce'});await page.goto(route('en/'));await page.keyboard.press('Tab');await expect(page.getByRole('link',{name:'Skip to content'})).toBeFocused();expect(await page.evaluate(()=>getComputedStyle(document.documentElement).scrollBehavior)).toBe('auto');});
-test('project rows have visible keyboard focus',async({page})=>{await page.goto(route('en/'));await page.locator('.ticket').focus();await page.keyboard.press('Tab');await expect(page.locator('#marquee-pause')).toBeFocused();await page.keyboard.press('Tab');const links=page.locator('.project--satra-wallet a, .project--aquawatch a, .project--ifood-drone a');for(const link of await links.all()){await expect(link).toBeFocused();expect(await link.evaluate(el=>getComputedStyle(el).outlineStyle)).toBe('solid');await page.keyboard.press('Tab');}});
+test('project rows have visible keyboard focus',async({page})=>{await page.goto(route('en/'));await page.locator('.ticket').focus();await page.keyboard.press('Tab');await expect(page.locator('#marquee-pause')).toBeFocused();await page.keyboard.press('Tab');const links=page.locator('.project--satra-wallet a, .project--agrofield a, .project--aquawatch a, .project--ifood-drone a');for(const link of await links.all()){await expect(link).toBeFocused();expect(await link.evaluate(el=>getComputedStyle(el).outlineStyle)).toBe('solid');await page.keyboard.press('Tab');}});
 test('root defaults to Portuguese and direct locale refreshes work',async({page})=>{
  await page.goto(base);
  await expect(page).toHaveURL(route('pt-br/'));
