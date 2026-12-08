@@ -175,3 +175,39 @@ body:has(.project-dialog[open]){overflow:hidden}
 @media(min-width:850px){.bento--aquawatch .bento-art{aspect-ratio:3/2}.bento--sena-pinheiro .bento-art{aspect-ratio:16/9}.dialog-art{min-height:320px}.dialog-art .asset{height:auto;max-height:55dvh}.dialog-art .asset img{height:auto;max-height:55dvh}.dialog-content{padding:40px 36px}.project-dialog-inner{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
 @media(max-width:599px){.project-dialog{max-height:92dvh;overflow-y:auto;padding-bottom:env(safe-area-inset-bottom,0px)}.dialog-art{height:auto;aspect-ratio:16/9;max-height:26dvh;padding:8px;min-height:0}.dialog-art .asset{position:absolute;inset:8px;width:auto;height:auto}.dialog-content{padding:20px}.dialog-ornament{margin-bottom:12px}.dialog-description{font-size:.95rem}.dialog-close{width:44px;height:44px;top:8px;right:8px}.contact .contact-links a{gap:7px}.contact .contact-links svg{width:20px;height:20px}}
 @media(prefers-reduced-motion:reduce){.bento-trigger.is-opening,.card-reveal,.card-reveal i,.project-dialog[open],.project-dialog[open] .dialog-content{animation:none!important;transition:none!important}.card-reveal{display:none}.marquee-track{animation:none!important}}
+
+/* V4: the cover introduces the project; the dialog exhibits the product. */
+.project-dialog{box-sizing:border-box;inline-size:min(940px,calc(100% - 32px));max-inline-size:calc(100% - 32px);border-radius:24px;overflow:auto;scrollbar-width:thin;scrollbar-color:#b08a57 transparent}
+.project-dialog-inner{width:100%;min-width:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.dialog-art{box-sizing:border-box;width:100%;max-width:100%;min-width:0;aspect-ratio:auto;padding:24px;display:grid;place-items:center;align-content:center;overflow:hidden}
+.dialog-art .asset{position:static;inset:auto;width:100%;height:auto;max-width:100%;max-height:none;min-width:0;display:block}
+.dialog-art .asset img{width:100%;height:auto;max-width:100%;max-height:52dvh;object-fit:contain!important;object-position:center!important}
+.dialog-art.dialog-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:center}
+.dialog-gallery .asset:nth-child(2){transform:translateY(-8px)}
+.dialog-gallery .asset img{filter:drop-shadow(0 8px 10px #0003)}
+.dialog--aquawatch .dialog-gallery .asset img{max-height:180px}
+.dialog-content{min-width:0;padding:32px}
+.dialog-resources a,.resource-unavailable{border-radius:10px}
+.contact .contact-inner{border-radius:100px 100px 28px 28px;outline:none;box-shadow:inset 0 0 0 7px #f8f3ea,inset 0 0 0 8px #cbb084; padding:48px clamp(20px,5vw,64px) 36px}
+.contact .contact-inner h2{margin:0 auto 12px;line-height:1.08}
+.contact .contact-inner .contact-invitation{margin:0 auto 28px;line-height:1.6;color:#453349}
+.contact .contact-links{margin:0 auto;gap:12px}
+.contact .contact-links a{border-radius:12px;min-height:52px}
+.contact-ornament{margin-bottom:16px}
+.contact-ornament-bottom{margin:28px 0 0}
+.about-award{border-radius:16px}
+@media(max-width:599px){
+.project-dialog{inline-size:100%;max-inline-size:100%;margin:auto 0 0;border-radius:24px 24px 0 0;max-height:92dvh;overflow-y:auto;scrollbar-width:none}
+.project-dialog-inner{display:block;width:100%;max-width:100%}
+.dialog-art{width:100%;max-width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:auto;padding:18px 16px;display:grid;place-items:center}
+.dialog-art .asset{position:static;inset:auto;width:100%;height:auto;max-height:none}
+.dialog-art .asset img{height:auto;max-height:26dvh;width:100%;object-fit:contain!important}
+.dialog-art.dialog-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:24px 12px 16px}
+.dialog-gallery .asset img{max-height:28dvh}
+.dialog-content{padding:22px 20px 24px}
+.dialog-ornament{margin:0 0 14px}
+.dialog-close{top:8px;right:8px}
+.contact .contact-inner{padding:36px 20px 28px;border-radius:64px 64px 20px 20px}
+.contact .contact-inner h2{margin-bottom:12px}
+.contact .contact-inner .contact-invitation{margin-bottom:24px}
+}
