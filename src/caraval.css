@@ -1,0 +1,362 @@
+:root{--paper:#f8f3ea;--ink:#2a1a30;--gold:#a77a36;--line:#d4bd93;--serif:'Cormorant Garamond',Georgia,serif;--space:clamp(18px,4vw,48px)}
+.header,.hero,.works,.about,.contact,.footer{font-family:'DM Sans',system-ui,sans-serif;color:var(--ink)}
+.header,.hero{--tella-hover:#765029;--tella-soft:#efe0c4;--tella-action:#765029}
+.header-inner,.hero-inner,.works-inner,.about-inner,.contact .contact-inner{width:min(1240px,calc(100% - 2 * var(--space)))}
+.hero .welcome{font-family:var(--serif);font-size:clamp(1.35rem,2.4vw,2rem);font-style:italic;color:#765029;font-weight:600}
+.hero h1,.works h2,.about h2,.contact .contact-inner h2{font-family:var(--serif);font-weight:600;letter-spacing:-.025em}
+.hero h1{font-size:clamp(2.4rem,5vw,5rem);line-height:1.02}
+.hero .designer-name{font-weight:600}
+.hero .intro{max-width:24ch;font-size:.76em}
+.hero-subtitle{font-size:clamp(1rem,1.6vw,1.25rem);line-height:1.65}
+.hero-inner{gap:clamp(26px,5vw,64px)}
+.portrait{padding:7px;border:1px solid var(--gold);border-radius:48% 48% 14px 14px;position:relative}
+.portrait .asset{border-radius:48% 48% 9px 9px}
+.portrait img{object-fit:cover}
+.ticket-label{font-family:var(--serif);font-weight:700;letter-spacing:.15em}
+.works .section-heading{text-align:center;margin-bottom:clamp(24px,4vw,48px)}
+.works .section-heading>p{margin:auto;font-size:1.05rem}
+.works .section-heading::after{content:'───── ✦ ─────';display:block;color:#987039;letter-spacing:.12em;margin-top:18px}
+.bento-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+.bento-item{min-width:0;overflow:hidden;border:1px solid #b08a57;border-radius:12px;background:var(--project-color);color:var(--project-ink)}
+.bento-wide{grid-column:1/-1}
+.bento-trigger{display:flex;flex-direction:column;width:100%;height:100%;text-align:left;border:0;background:transparent;padding:0;color:inherit;position:relative;transition:box-shadow .2s}
+.bento-trigger:hover{box-shadow:inset 0 0 0 3px #f1d18e}
+.bento-trigger:focus-visible{outline:3px solid #765029;outline-offset:-4px}
+.bento-art{width:100%;aspect-ratio:4/3;overflow:hidden;background:var(--project-color)}
+.bento-wide .bento-art{aspect-ratio:2/1}
+.bento-art .asset{height:100%;width:100%;background:transparent}
+.bento-art img{object-fit:contain;width:100%;height:100%}
+.bento-copy{display:flex;flex-direction:column;gap:8px;padding:clamp(12px,2.5vw,28px);flex:1}
+.bento-category{font-size:clamp(.68rem,1vw,.85rem);line-height:1.4}
+.bento-copy h3{font-family:var(--serif);font-weight:600;font-size:clamp(1.25rem,3vw,2.5rem);line-height:1.05;overflow-wrap:anywhere}
+.bento-award{font-size:.8rem;font-weight:600}
+.bento-action{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.85rem;margin-top:auto;min-height:28px}
+.bento-action span{font-size:1.25rem}
+.atlas-placeholder{display:grid;place-content:center;text-align:center;gap:12px;background:radial-gradient(ellipse at center,#30445a,#101d2a);color:#e9d3a4;font-family:var(--serif);letter-spacing:.12em;font-size:clamp(1rem,3vw,2rem)}
+.bento-soon{display:grid;place-content:center;text-align:center;gap:12px;color:#5b5650;background:#e5e1dc;border:1px dashed #a8a097;border-radius:12px;font-family:var(--serif);font-size:1.5rem;min-height:110px}
+.project-dialog{width:min(560px,calc(100% - 32px));max-height:85dvh;border:1px solid var(--gold);border-radius:12px;background:var(--paper);color:var(--ink);padding:0;box-shadow:0 25px 90px #211b2150}
+.project-dialog::backdrop{background:#211b21a6;backdrop-filter:blur(4px)}
+.project-dialog-inner{padding:clamp(20px,5vw,36px);position:relative}
+.dialog-close{position:absolute;right:12px;top:12px;border:1px solid var(--line);border-radius:50%;background:transparent;width:44px;height:44px;font-size:1.6rem}
+.dialog-category{font-size:.8rem;color:#765029;padding-right:48px}
+.project-dialog h2{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,5vw,3rem);margin:12px 44px 16px 0}
+.dialog-resources{display:grid;gap:10px;margin-top:24px}
+.dialog-resources a,.resource-unavailable{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;padding:12px 16px;border:1px solid var(--line);border-radius:6px;font-weight:600}
+.dialog-resources a:first-child{background:var(--ink);color:var(--paper)}
+.dialog-resources a:hover{text-decoration:underline}
+.resource-unavailable{background:#e6e2db;color:#605b55}
+.resource-unavailable small{font-weight:400}
+body:has(.project-dialog[open]){overflow:hidden}
+@media(max-width:599px){.hero-inner{text-align:center}.hero .intro,.hero-subtitle{margin-inline:auto}.hero .portrait{max-width:300px}.bento-copy h3{font-size:clamp(1.1rem,4.5vw,1.5rem)}.bento-wide .bento-copy h3{font-size:1.9rem}.project-dialog{margin:auto 0 0;width:100%;max-width:none;border-radius:16px 16px 0 0;max-height:90dvh}.bento-category{font-size:.68rem}.bento-action{font-size:.75rem}}
+@media(max-width:340px){.bento-grid{grid-template-columns:1fr}.bento-wide{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){.bento-trigger{transition:none}}
+
+/* Second iteration: editorial identity, art direction and intentional desktop layout. */
+.header{background:#2a1a30;color:#f8f3ea;--tella-hover:#f4d89a;--tella-soft:#49324e}
+.header-inner{border-bottom:0;min-height:78px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;white-space:nowrap}
+.brand-mark{font-size:1.35rem;color:#e3c17c;line-height:1}
+.brand-wordmark{font-family:var(--serif);font-size:clamp(1.05rem,2.3vw,1.85rem);font-weight:600;line-height:1.05;letter-spacing:-.025em}
+.brand-wordmark span{display:block}
+.languages a{font-size:.85rem;color:inherit;min-width:36px}
+.languages a[aria-current]{color:#f4d89a}
+.header .languages{background:transparent;border-color:#806b81}
+.header .menu-toggle{color:#f8f3ea}
+.hero{background-image:radial-gradient(ellipse at 85% 60%,#ead7a650,transparent 55%),linear-gradient(115deg,#fcf8f0,#f8f3ea)}
+.hero-role{font-size:clamp(1rem,2vw,1.35rem);font-weight:700;color:#2a1a30;margin-top:24px;line-height:1.35}
+.hero-subtitle{margin-top:10px;color:#453349;font-weight:500;max-width:43ch;line-height:1.6}
+.hero .designer-name{color:#2a1a30;background:none}
+.hero .portrait{clip-path:none;animation:none}
+.credibility{background:#2a1a30;color:#f8f3ea;border-color:#b08a57}
+.marquee-magic{color:#e6c580}
+.marquee-control{position:relative;left:auto;opacity:1;pointer-events:auto;background:#2a1a30;color:#f8f3ea;margin-inline:12px}
+.bento-trigger{display:grid;grid-template-rows:auto 1fr;isolation:isolate}
+.bento-art{aspect-ratio:16/10;position:relative;display:grid;place-items:center}
+.bento-art .asset{display:block;min-height:0;min-width:0;max-width:100%;max-height:100%;position:absolute;inset:0}
+.bento-art img{display:block;min-width:0;min-height:0;max-height:100%;object-fit:contain;object-position:center}
+.bento-wide .bento-art{aspect-ratio:16/9}
+.bento--satra-wallet .bento-art{aspect-ratio:3/2}
+.bento--satra-wallet .bento-art img,.bento--aquawatch .bento-art img{object-fit:contain}
+.bento--ifood-drone .bento-art img{object-fit:cover;object-position:78% center}
+.bento--agrofield .bento-art img{object-fit:cover;object-position:center}
+.bento--once-upon-a-bitcoin .bento-art img,.bento--bitcoin-beauty-school .bento-art img{object-fit:cover;object-position:center}
+.bento--sena-pinheiro .bento-art img{object-fit:contain}
+.bento-copy{width:100%;min-width:0;gap:8px}
+.bento-category{min-height:2.8em}
+.bento-wide .bento-category{min-height:0}
+.bento-copy h3{margin:0}
+.bento-action{padding-top:10px}
+.bento-trigger::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;background:linear-gradient(115deg,transparent 30%,#ffe6a54d 49%,transparent 68%);background-size:260% 100%;background-position:150% 0}
+.bento-trigger:hover::after{opacity:1;animation:magic-sweep .75s ease-out both}
+.bento-trigger:active{box-shadow:inset 0 0 0 3px #f4d89a}
+@keyframes magic-sweep{to{background-position:-50% 0}}
+.project-dialog{width:min(900px,calc(100% - 36px));border:1px solid #b08a57;box-shadow:0 0 0 5px #d8b87522,0 25px 100px #160d1dcc}
+.project-dialog[open]{animation:dialog-reveal .38s cubic-bezier(.16,1,.3,1) both}
+.project-dialog[open]::backdrop{animation:veil-reveal .32s ease-out both;background:#211326bb}
+@keyframes dialog-reveal{from{opacity:0;transform:translateY(22px) scale(.97);box-shadow:0 0 40px #e6c58088}to{opacity:1;transform:none}}
+@keyframes veil-reveal{from{opacity:0}to{opacity:1}}
+.project-dialog-inner{padding:0;display:grid;grid-template-columns:minmax(0, .95fr) minmax(0,1.05fr)}
+.dialog-art{min-height:240px;display:grid;place-items:center;overflow:hidden}
+.dialog-art .asset{width:100%;height:100%;background:transparent}
+.dialog-art img{object-fit:contain}
+.dialog-art>span{color:#e6c580;font-size:3rem}
+.dialog-content{padding:36px;min-width:0}
+.dialog-close{z-index:2;background:#f8f3ea;color:#2a1a30;border-color:#a77a36}
+.dialog-category{font-weight:600}
+.dialog-resources a:first-child{background:#2a1a30;color:#f8f3ea}
+.about{background:#2a1a30;background-image:radial-gradient(ellipse at 90% 0%,#49324e,transparent 65%);color:#f8f3ea}
+.about .about-lead{color:#eee2e8}
+.about h2,.about-achievements h3{font-family:var(--serif);color:#f8f3ea;font-weight:600}
+.competencies li{background:#ffffff06;color:#f8f3ea;border-color:#b08a5780;min-height:76px;border-radius:4px;font-weight:500;gap:10px}
+.competencies li::before{content:'✦';color:#e6c580;flex:none}
+@media(hover:hover){.competencies li:hover{background:#49324e;color:#fff}}
+.about-award{text-align:center;border-radius:4px;border:1px solid #c5a059;background:linear-gradient(130deg,#f7e9c7,#fff8e8 50%,#dfc27f)}
+.award-emblem{display:block;color:#765029;font-size:1.4rem;margin-bottom:6px}
+.about-award .award-placement{font-family:var(--serif);font-weight:600;margin-bottom:12px}
+.contact{background:#f8f3ea;background-image:none;padding:64px 0}
+.contact .contact-inner{border:1px solid #b08a57;padding:32px 20px;outline:1px solid #d4bd93;outline-offset:-7px}
+.contact .contact-inner h2{color:#2a1a30}
+.contact .contact-invitation{color:#453349}
+.contact .contact-links a{border:1px solid #b08a57;border-radius:4px;padding:10px 16px;text-decoration:none;color:#2a1a30}
+.footer{background:#2a1a30;background-image:none;color:#f8f3ea;border-top:1px solid #b08a57;display:grid;gap:8px;padding:30px 18px;text-align:center}
+.footer>span{color:#e6c580}
+.footer strong{font-family:var(--serif);font-size:1.7rem;font-weight:600}
+.footer p{font-size:.85rem;color:#e2d6df}
+@media(min-width:850px){.brand-wordmark span{display:inline}.header-inner{min-height:84px}.hero-inner{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);min-height:580px;padding-block:64px}.hero .portrait{max-width:460px}.bento-grid{grid-template-columns:repeat(12,minmax(0,1fr))}.bento-item,.bento-soon{grid-column:span 6}.bento-wide{grid-column:1/-1}.bento-wide .bento-trigger{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);grid-template-rows:1fr;align-items:stretch}.bento-wide .bento-art{aspect-ratio:16/10;min-height:260px}.bento-wide .bento-copy{justify-content:center}.bento-wide .bento-action{margin-top:20px}.bento--sena-pinheiro .bento-art{aspect-ratio:16/7}}
+@media(max-width:599px){.brand{gap:5px}.brand-wordmark{font-size:1.1rem}.brand-mark{font-size:1rem}.header-inner{gap:5px}.languages{gap:0}.languages a{width:30px;min-width:30px}.hero-inner{padding-block:32px 40px}.hero-role{margin-top:18px}.hero-subtitle{margin-inline:auto}.hero .portrait{max-width:300px}.bento-copy{padding:12px}.bento-category{font-size:.72rem}.project-dialog{width:100%;margin:auto 0 0;max-height:90dvh;border-radius:18px 18px 0 0}.project-dialog-inner{display:block}.dialog-art{height:120px;min-height:0}.dialog-content{padding:20px}.project-dialog h2{margin-top:8px}.dialog-resources{margin-top:18px}.dialog-close{top:10px;right:10px}.contact .contact-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.contact .contact-links a{justify-content:center}}
+@media(max-width:360px){.brand-mark{display:none}.brand-wordmark{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){.project-dialog[open],.project-dialog[open]::backdrop,.bento-trigger::after{animation:none!important;transition:none!important}}
+
+/* V3 — theatrical reveal, complete artwork, invitation finale. */
+.credibility{padding-inline:0}
+.credibility:hover .marquee-track{animation-play-state:running}
+.bento--aquawatch .bento-art{aspect-ratio:3/2;background:#0d3044}
+.bento--sena-pinheiro .bento-art{aspect-ratio:16/9;background:#253345}
+.bento--aquawatch .bento-art .asset,.bento--sena-pinheiro .bento-art .asset{display:flex;align-items:center;justify-content:center;overflow:hidden;inset:0;padding:0}
+.bento--aquawatch .bento-art img,.bento--sena-pinheiro .bento-art img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;aspect-ratio:auto}
+.bento-trigger{overflow:hidden}
+.card-reveal{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center;z-index:5;opacity:0;background:radial-gradient(ellipse,#fff3c855,transparent 70%)}
+.card-reveal i{position:absolute;font-style:normal;color:#ffedb1;text-shadow:0 0 9px #d9a44b,0 0 18px #fff7dc;font-size:clamp(14px,3vw,26px);opacity:0}
+.bento-trigger.is-opening{animation:card-enchant 380ms ease-in-out both}
+.bento-trigger.is-opening .card-reveal{animation:card-light 380ms ease-out both}
+.bento-trigger.is-opening .card-reveal i{animation:card-spark 360ms var(--stage-ease) var(--spark-delay) both}
+@keyframes card-enchant{0%{transform:scale(1)}35%{transform:scale(.98);box-shadow:inset 0 0 0 3px #ffedb1,inset 0 0 45px #e9c57788}100%{transform:scale(1);box-shadow:inset 0 0 0 2px #e9c577}}
+@keyframes card-light{0%{opacity:0}38%{opacity:1}100%{opacity:0}}
+@keyframes card-spark{0%{opacity:0;transform:rotate(var(--spark-angle)) translateX(8px) scale(.3)}30%{opacity:1}100%{opacity:0;transform:rotate(var(--spark-angle)) translateX(clamp(60px,14vw,160px)) rotate(60deg) scale(.65)}}
+.project-dialog{background:#f8f3ea;border:1px solid #c6a267;box-shadow:0 0 0 4px #d4ad6b33,0 25px 100px #160d1dbb}
+.project-dialog[open]{animation:show-reveal .58s cubic-bezier(.16,1,.3,1) both}
+@keyframes show-reveal{0%{opacity:0;transform:translateY(40px) scale(.96);filter:brightness(1.15)}55%{opacity:1;filter:brightness(1.04)}100%{opacity:1;transform:none;filter:none}}
+.dialog-art{position:relative;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;padding:16px;background-blend-mode:normal;overflow:hidden}
+.dialog-art .asset{display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-width:0;min-height:0;max-height:100%;overflow:hidden;background:transparent}
+.dialog-art .asset img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;min-height:0;object-fit:contain!important;object-position:center!important;aspect-ratio:auto!important}
+.dialog-content{position:relative;padding:32px}
+.dialog-ornament,.contact-ornament{font-family:var(--serif);letter-spacing:.15em;color:#987039;text-align:center;margin:0 0 20px;font-size:1.05rem}
+.dialog-category{padding-right:0;font-size:.77rem;letter-spacing:.025em}
+.dialog-description{font-size:1rem;line-height:1.65;max-width:62ch;color:#453349}
+.project-dialog h2{margin-right:0;line-height:1.05}
+.dialog-resources{gap:10px}
+.dialog-resources a,.resource-unavailable{border-radius:4px;min-height:48px}
+.resource-label{display:flex;align-items:center;gap:10px}
+.resource-icon{display:grid;place-items:center;width:24px;flex:none;font-size:1.2rem;color:#987039}
+.dialog-resources a:first-child .resource-icon{color:#e9c577}
+.project-dialog[open] .dialog-content{animation:detail-rise .5s .12s cubic-bezier(.16,1,.3,1) both}
+@keyframes detail-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.contact{padding:clamp(56px,8vw,100px) 0;background:#f8f3ea}
+.contact .contact-inner{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at center,#fff9ed,#f3e5cc);max-width:960px;border:1px solid #a77a36;outline:1px solid #cbb084;outline-offset:-9px;padding:clamp(32px,6vw,70px) clamp(18px,5vw,64px)}
+.contact .contact-inner::before,.contact .contact-inner::after{content:'✦';position:absolute;z-index:-1;color:#a77a36;opacity:.14;font-size:clamp(100px,20vw,230px);line-height:1;pointer-events:none}
+.contact .contact-inner::before{left:-.35em;top:-.35em}
+.contact .contact-inner::after{right:-.35em;bottom:-.35em}
+.contact .contact-invitation{margin:0 auto 26px;color:#453349;max-width:54ch}
+.contact .contact-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:560px;margin:0 auto}
+.contact .contact-links a{justify-content:center;background:#2a1a30;color:#f8f3ea;border:1px solid #a77a36;min-height:52px;font-size:clamp(.85rem,2.5vw,1.1rem);padding:10px 8px}
+.contact .contact-links a:hover,.contact .contact-links a:focus-visible{color:#2a1a30;background:#f0dbad}
+.contact-ornament-bottom{margin:24px 0 0}
+.footer{width:100%;justify-content:initial;justify-items:center;padding:28px 18px 36px;gap:6px}
+@media(min-width:850px){.bento--aquawatch .bento-art{aspect-ratio:3/2}.bento--sena-pinheiro .bento-art{aspect-ratio:16/9}.dialog-art{min-height:320px}.dialog-art .asset{height:auto;max-height:55dvh}.dialog-art .asset img{height:auto;max-height:55dvh}.dialog-content{padding:40px 36px}.project-dialog-inner{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
+@media(max-width:599px){.project-dialog{max-height:92dvh;overflow-y:auto;padding-bottom:env(safe-area-inset-bottom,0px)}.dialog-art{height:auto;aspect-ratio:16/9;max-height:26dvh;padding:8px;min-height:0}.dialog-art .asset{position:absolute;inset:8px;width:auto;height:auto}.dialog-content{padding:20px}.dialog-ornament{margin-bottom:12px}.dialog-description{font-size:.95rem}.dialog-close{width:44px;height:44px;top:8px;right:8px}.contact .contact-links a{gap:7px}.contact .contact-links svg{width:20px;height:20px}}
+@media(prefers-reduced-motion:reduce){.bento-trigger.is-opening,.card-reveal,.card-reveal i,.project-dialog[open],.project-dialog[open] .dialog-content{animation:none!important;transition:none!important}.card-reveal{display:none}.marquee-track{animation:none!important}}
+
+/* V4: the cover introduces the project; the dialog exhibits the product. */
+.project-dialog{box-sizing:border-box;inline-size:min(940px,calc(100% - 32px));max-inline-size:calc(100% - 32px);border-radius:24px;overflow:auto;scrollbar-width:thin;scrollbar-color:#b08a57 transparent}
+.project-dialog-inner{width:100%;min-width:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.dialog-art{box-sizing:border-box;width:100%;max-width:100%;min-width:0;aspect-ratio:auto;padding:24px;display:grid;place-items:center;align-content:center;overflow:hidden}
+.dialog-art .asset{position:static;inset:auto;width:100%;height:auto;max-width:100%;max-height:none;min-width:0;display:block}
+.dialog-art .asset img{width:100%;height:auto;max-width:100%;max-height:52dvh;object-fit:contain!important;object-position:center!important}
+.dialog-art.dialog-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:center}
+.dialog-gallery .asset:nth-child(2){transform:translateY(-8px)}
+.dialog-gallery .asset img{filter:drop-shadow(0 8px 10px #0003)}
+.dialog--aquawatch .dialog-gallery .asset img{max-height:180px}
+.dialog-content{min-width:0;padding:32px}
+.dialog-resources a,.resource-unavailable{border-radius:10px}
+.contact .contact-inner{border-radius:100px 100px 28px 28px;outline:none;box-shadow:inset 0 0 0 7px #f8f3ea,inset 0 0 0 8px #cbb084; padding:48px clamp(20px,5vw,64px) 36px}
+.contact .contact-inner h2{margin:0 auto 12px;line-height:1.08}
+.contact .contact-inner .contact-invitation{margin:0 auto 28px;line-height:1.6;color:#453349}
+.contact .contact-links{margin:0 auto;gap:12px}
+.contact .contact-links a{border-radius:12px;min-height:52px}
+.contact-ornament{margin-bottom:16px}
+.contact-ornament-bottom{margin:28px 0 0}
+.about-award{border-radius:16px}
+@media(max-width:599px){
+.project-dialog{inline-size:100%;max-inline-size:100%;margin:auto 0 0;border-radius:24px 24px 0 0;max-height:92dvh;overflow-y:auto;scrollbar-width:none}
+.project-dialog-inner{display:block;width:100%;max-width:100%}
+.dialog-art{width:100%;max-width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:auto;padding:18px 16px;display:grid;place-items:center}
+.dialog-art .asset{position:static;inset:auto;width:100%;height:auto;max-height:none}
+.dialog-art .asset img{height:auto;max-height:26dvh;width:100%;object-fit:contain!important}
+.dialog-art.dialog-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:24px 12px 16px}
+.dialog-gallery .asset img{max-height:28dvh}
+.dialog-content{padding:22px 20px 24px}
+.dialog-ornament{margin:0 0 14px}
+.dialog-close{top:8px;right:8px}
+.contact .contact-inner{padding:36px 20px 28px;border-radius:64px 64px 20px 20px}
+.contact .contact-inner h2{margin-bottom:12px}
+.contact .contact-inner .contact-invitation{margin-bottom:24px}
+}
+
+/* V5: art direction by project, with the updated source assets. */
+.dialog--once-upon-a-bitcoin .dialog-art{background:#f7f4ee!important;padding:0;align-content:center}
+.dialog--once-upon-a-bitcoin .dialog-art .asset{width:100%;max-width:none}
+.dialog--once-upon-a-bitcoin .dialog-art .asset img{width:100%;height:auto;max-height:none;object-fit:contain!important}
+.dialog--aquawatch .dialog-art{background:#081b2b!important;padding:clamp(24px,4vw,48px) 16px}
+.dialog--aquawatch .dialog-art .asset img{max-height:none}
+.dialog--agrofield .dialog-art{background:#123b2c!important;padding:24px}
+.dialog--agrofield .dialog-art .asset{max-width:520px;border-radius:14px;box-shadow:0 10px 30px #0003}
+.dialog--agrofield .dialog-art .asset img{max-height:none}
+.dialog--satra-wallet .dialog-gallery{background:linear-gradient(135deg,#dce9f5,#a8bfd6)!important;gap:10px;padding:24px 16px}
+.dialog--satra-wallet .dialog-gallery .asset{border-radius:12px;border:2px solid #243d55;overflow:hidden;background:#eff5fa}
+.dialog--satra-wallet .dialog-gallery .asset:nth-child(2){transform:translateY(-6px)}
+.dialog--ifood-drone .dialog-art{background:#ad172b!important;padding:12px}
+.dialog--ifood-drone .dialog-art .asset img{max-height:none}
+.dialog--acotar-atlas .dialog-art{background:#101d2a!important;padding:0}
+.dialog--acotar-atlas .dialog-art .asset img{max-height:none}
+@media(max-width:599px){
+.dialog--once-upon-a-bitcoin .dialog-art .asset img{max-height:32dvh}
+.dialog--aquawatch .dialog-art{padding:24px 12px}
+.dialog--agrofield .dialog-art{padding:20px 16px}
+.dialog--agrofield .dialog-art .asset img{max-height:30dvh}
+.dialog--satra-wallet .dialog-gallery .asset img{max-height:30dvh}
+.dialog--ifood-drone .dialog-art .asset img,.dialog--acotar-atlas .dialog-art .asset img{max-height:30dvh}
+}
+
+/* V6 — product excerpts, not design-system boards. */
+.dialog--agrofield .dialog-art{background:#f5f4ed!important;padding:clamp(14px,3vw,28px)}
+.agro-product-preview{box-sizing:border-box;width:100%;position:relative;isolation:isolate;overflow:hidden;text-align:left;color:white;border-radius:24px;padding:clamp(18px,4vw,28px);font:15px/1.5 system-ui,sans-serif;background:radial-gradient(ellipse at 105% 100%,#426e43 0,transparent 65%),linear-gradient(125deg,#102f24,#1e5138)}
+.agro-product-preview::after{content:"";position:absolute;z-index:-1;right:-50px;bottom:-110px;width:250px;height:210px;border:1px solid #99b77a66;border-radius:50%;box-shadow:0 0 0 12px #99b77a16,0 0 0 24px #99b77a16,0 0 0 36px #99b77a16,0 0 0 48px #99b77a16;transform:rotate(-25deg)}
+.agro-eyebrow{font-size:11px;letter-spacing:1.7px;text-transform:uppercase;font-weight:750;color:#e1f2cf}
+.agro-title{display:block;font-size:clamp(27px,5vw,40px);line-height:1.1;letter-spacing:-1.5px;margin:10px 0;font-weight:750}
+.agro-product-preview p{margin:8px 0 12px;color:#d8e7d9;font-size:15px}
+.agro-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 22px;padding:14px 0;border-block:1px solid #ffffff30}
+.agro-stats>div{display:grid;grid-template-columns:22px minmax(0,1fr);align-items:center;gap:3px 9px}
+.agro-stats>div+div{border-left:1px solid #ffffff30;padding-left:12px}
+.agro-stats svg{width:22px;height:22px;color:#d9edb7;grid-row:span 2}
+.agro-stats b{font-size:24px;line-height:1.1}
+.agro-stats small{font-size:12px;line-height:1.3;color:#e0ebdc}
+.agro-visit{display:inline-flex;align-items:center;gap:9px;background:#daedb9;color:#123d2d;border-radius:10px;font-weight:650;padding:10px 17px;min-height:48px}
+.agro-visit svg{width:22px;height:22px}
+.dialog--ifood-drone .dialog-art{background:#f8f3f2!important;padding:clamp(12px,3vw,24px)}
+.ifood-product-preview{width:100%;max-width:600px;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px #39131b16;background:#fff}
+.ifood-product-preview svg{display:block;width:100%;height:auto;aspect-ratio:420/373;overflow:hidden}
+@media(max-width:599px){.dialog--agrofield .dialog-art,.dialog--ifood-drone .dialog-art{padding:16px}.agro-product-preview{padding:20px}.ifood-product-preview{max-width:360px}}
+
+/* V7 — native, resolution-independent iFood product preview. */
+.dialog--ifood-drone .dialog-art{background:#f2e9e9!important;padding:clamp(12px,3vw,28px)}
+.ifood-native{font:14px/1.4 system-ui,sans-serif;color:#242124;text-align:left;background:#faf6f6;border:1px solid #e2d4d6;border-radius:16px;max-width:520px;overflow:hidden}
+.ifood-preview-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;background:#c8102e;color:white;font-size:11px}
+.ifood-preview-bar strong{font-size:15px;font-weight:800}
+.ifood-preview-bar span:last-child{border:1px solid #ffffff80;border-radius:20px;padding:3px 6px}
+.ifood-preview-body{padding:14px}
+.ifood-preview-heading{display:block;font-size:clamp(19px,4vw,25px);font-weight:750;letter-spacing:-.6px;margin-bottom:10px}
+.ifood-preview-panel{background:#fff;border:1px solid #eee5e5;border-radius:12px;padding:12px}
+.ifood-preview-meta{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:10px;color:#625b5b}
+.ifood-preview-eta{font-weight:700;color:#b40d29;font-size:12px;margin-top:9px}
+.ifood-preview-status{display:block;font-weight:750;font-size:clamp(18px,3.8vw,24px);letter-spacing:-.5px}
+.ifood-preview-panel p{margin:5px 0 12px;font-size:12px;color:#453e3e;line-height:1.4}
+.ifood-product-preview .ifood-preview-map{display:block;width:100%;height:auto;aspect-ratio:320/126;border-radius:10px;margin-bottom:6px}
+.ifood-preview-step{display:flex;align-items:center;gap:10px;margin-top:8px;padding:8px 10px;border-radius:8px;background:white;font-size:12px}
+.ifood-preview-step>span{width:24px;height:24px;border-radius:50%;background:#f0eded;display:grid;place-items:center;flex:none}
+.ifood-preview-step small{display:block;font-size:10px;color:#625b5b}
+.ifood-preview-step.current{background:#fbe9ec;color:#9d0d24}
+.ifood-preview-step.current>span{background:#c8102e;color:white}
+@media(max-width:599px){.ifood-native{max-width:360px}.ifood-preview-body{padding:12px}.ifood-preview-bar{padding:10px}.ifood-preview-panel{padding:10px}}
+
+/* V8: immediate activation, theatrical entrance, non-interactive credentials. */
+.atlas-cover{background:#101d2a;overflow:hidden}
+.atlas-cover>svg{display:block;width:100%;height:100%;position:absolute;inset:0}
+.bento-trigger{cursor:pointer;touch-action:manipulation}
+.bento-action{font-weight:600}
+.bento-action>span{display:grid;place-items:center;width:32px;height:32px;border:1px solid currentColor;border-radius:50%;flex:none;transition:transform .2s}
+.bento-trigger:active .bento-action>span{transform:scale(.87)}
+.bento-trigger:focus-visible{outline:3px solid #f1d18e;outline-offset:-4px}
+.competencies li,.about-award{cursor:default!important;transform:none!important;transition:none!important}
+.competencies li:hover{background:#ffffff06;color:#f8f3ea;box-shadow:none}
+.project-dialog[open]{animation:atlas-dialog-enter 420ms cubic-bezier(.18,.8,.2,1) both;transform-origin:center bottom}
+.project-dialog[open]::backdrop{animation:veil-reveal 220ms ease-out both}
+.project-dialog-inner{position:relative;isolation:isolate}
+.dialog-magic-reveal{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3;display:grid;place-items:center}
+.dialog-magic-reveal i{position:absolute;top:24%;left:50%;color:#fff0ba;text-shadow:0 0 8px #b8842f,0 0 16px #e5c77d;font-style:normal;font-size:20px;opacity:0}
+.project-dialog[open] .dialog-magic-reveal i{animation:atlas-spark 520ms ease-out var(--spark-delay) both}
+@keyframes atlas-spark{0%{opacity:0;transform:rotate(var(--spark-angle)) translateX(0) scale(.3)}20%{opacity:1}100%{opacity:0;transform:rotate(var(--spark-angle)) translateX(clamp(95px,24vw,230px)) scale(.45)}}
+@keyframes atlas-dialog-enter{from{opacity:.72;transform:translateY(38px) scale(.97)}to{opacity:1;transform:none}}
+.project-dialog[open] .dialog-content{animation:detail-rise 350ms 40ms cubic-bezier(.16,1,.3,1) both}
+@media(min-width:600px){.project-dialog[open]{transform-origin:center center}}
+@media(prefers-reduced-motion:reduce){.project-dialog[open],.project-dialog[open]::backdrop,.project-dialog[open] .dialog-content,.project-dialog[open] .dialog-magic-reveal i{animation:none!important}.dialog-magic-reveal{display:none}}
+
+/* V9: product-led atlas cover and decorative award shimmer. */
+.bento--acotar-atlas .atlas-cover{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 25%,#45516a,#101d2a 75%);padding:clamp(14px,4vw,44px);box-sizing:border-box}
+.atlas-device{position:relative;width:100%;aspect-ratio:16/9;border:5px solid #10151e;border-radius:10px;overflow:hidden;box-shadow:0 12px 32px #0008,0 0 0 1px #8593a8}
+.atlas-device .asset{position:absolute;inset:0;width:100%;height:100%;padding:0}
+.atlas-device img{width:100%;height:100%;object-fit:contain}
+.about-award{position:relative;isolation:isolate;overflow:hidden}
+.about-award::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,#fff9 49%,transparent 63%);transform:translateX(-110%);animation:award-polish 7s ease-in-out infinite}
+.about-award:nth-child(2)::after{animation-delay:1.6s}
+@keyframes award-polish{0%,65%{transform:translateX(-110%)}85%,100%{transform:translateX(110%)}}
+@media(prefers-reduced-motion:reduce){.about-award::after{animation:none;display:none}}
+
+/* V10 — editorial credentials and ceremonial distinctions */
+.about .about-inner{max-width:1120px}
+.about-intro{text-align:center}
+.about .about-lead{max-width:58ch;margin-inline:auto;color:#eee2e8}
+.about-ornament{color:#e6c580;text-align:center;letter-spacing:.14em;margin:22px auto 30px}
+.about-trajectory{position:relative;text-align:center;border:1px solid #b08a57;border-radius:80px 80px 18px 18px;max-width:640px;margin:auto;padding:34px 20px 28px;background:radial-gradient(ellipse at top,#49324e,#2a1a30);box-shadow:inset 0 0 0 5px #2a1a30,inset 0 0 0 6px #b08a5755}
+.trajectory-label{display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;color:#e6c580;margin-bottom:12px}
+.about-trajectory strong{display:block;font:600 clamp(2rem,5vw,3.4rem)/1.1 var(--serif);color:#f8f3ea}
+.about-trajectory p{color:#e6c580;margin-top:12px;font-size:1rem}
+.about .competency-heading{font-family:var(--serif);font-size:clamp(1.8rem,3vw,2.4rem);text-align:center;margin:44px 0 20px;color:#f8f3ea}
+.about .competencies{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:0 auto;max-width:900px}
+.about .competencies li{display:flex;flex-direction:column;justify-content:flex-start;align-items:center;text-align:center;gap:12px;border:0;background:transparent;box-shadow:none;min-height:0;padding:10px 4px;font-size:1rem;line-height:1.4}
+.about .competencies li::before{content:none}
+.about .competencies li:hover{background:transparent;box-shadow:none}
+.skill-medallion{display:grid;place-items:center;width:64px;height:64px;border:1px solid #b08a57;border-radius:50%;color:#e6c580;background:radial-gradient(circle,#49324e,#2a1a30);box-shadow:0 0 16px #e6c58016}
+.skill-medallion svg{width:30px;height:30px}
+.about .about-achievements{margin-top:clamp(48px,7vw,88px)}
+.about .about-achievements h3{text-align:center;font-family:var(--serif);font-size:clamp(2rem,4vw,3rem);font-weight:600}
+.about-awards{gap:20px;margin-top:28px}
+.about .about-award{border-radius:20px;padding:30px 20px 36px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(125deg,#e5c77e,#fff8e8 45%,#f4e7c6 70%,#dfc27f);box-shadow:inset 0 0 0 6px #fff9, inset 0 0 0 7px #b08a5770}
+.about .about-award::before{height:3px}
+.award-seal{display:block;width:132px;height:96px;color:#967035;margin:0 auto 8px;filter:drop-shadow(0 2px 2px #a77a3633)}
+.about .about-award .award-placement{font:600 clamp(2.5rem,5vw,3.9rem)/1.1 var(--serif);margin:0 0 15px}
+.about .about-award h4{font-size:clamp(1.15rem,2vw,1.5rem);margin:0 0 8px}
+.about .about-award .award-detail{font-size:1rem}
+.about-award::after{animation:award-polish 7s ease-in-out 1 both;animation-delay:0s}
+.about-award:nth-child(2)::after{animation-delay:.35s}
+@supports(animation-timeline:view()){.about-award::after{animation:award-polish linear both;animation-timeline:view();animation-range:entry 10% cover 45%}.skill-medallion{animation:medallion-reveal linear both;animation-timeline:view();animation-range:entry 0% cover 25%}}
+@keyframes medallion-reveal{from{opacity:.75;box-shadow:0 0 0 #e6c58000}to{opacity:1;box-shadow:0 0 20px #e6c58033}}
+@media(max-width:599px){.about .competencies{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.about .competencies li{font-size:.95rem}.about-trajectory{padding:32px 16px 24px}.about .about-lead{font-size:1rem}.about .about-award{padding:24px 16px 28px}}
+@media(prefers-reduced-motion:reduce){.skill-medallion,.about-award::after{animation:none!important}}
+
+/* V11 */
+.atlas-cover-final{position:relative;overflow:hidden;background:#101d2a;isolation:isolate}.atlas-cover-final .asset{position:absolute;inset:0;width:100%;height:100%}.atlas-cover-final .asset img{width:100%;height:100%;object-fit:cover;object-position:center}.atlas-cover-final::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#081421ed 0%,#0814219c 38%,transparent 80%);pointer-events:none}.atlas-cover-title{position:absolute;z-index:1;left:7%;top:50%;transform:translateY(-50%);width:55%;color:#f3e5c4;display:grid;gap:9px;text-align:left}.atlas-cover-title small{font:600 clamp(8px,1vw,12px)/1.4 system-ui,sans-serif;letter-spacing:.14em}.atlas-cover-title strong{font:600 clamp(24px,4vw,48px)/1.05 var(--serif)}.atlas-cover-title span{font-size:clamp(10px,1.4vw,16px)}.about .trajectory-label{font-family:inherit;font-size:.75rem;font-weight:500;letter-spacing:.12em;color:#e6c580;margin:0 0 12px}.about .competencies{gap:20px 16px}@media(min-width:850px){.about .competencies{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:599px){.about .competencies{gap:16px 10px}.skill-medallion{width:56px;height:56px}.about .competencies li{font-size:.88rem}}
+
+.atlas-cover-final::after{content:none}.atlas-cover-final .asset img{object-fit:cover;object-position:center}
+
+/* V16 — recognition, returned to the original restrained gold cards. */
+.about .about-awards{gap:16px;align-items:stretch}
+.about .about-award{display:grid;grid-template-rows:auto auto 1fr;align-content:start;justify-content:stretch;align-items:start;text-align:left;gap:12px;padding:clamp(22px,4vw,38px);min-height:0;border-radius:14px;border:1px solid #c5a15e;background:linear-gradient(125deg,#f3e3b8 0%,#fff9ea 45%,#e9cf91 100%);box-shadow:0 10px 26px #10081722;color:#352516}
+.about .about-award::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#d4b363,#f7e7b8,#a7752c)}
+.about .about-award .award-placement{font:600 clamp(2.4rem,5vw,3.6rem)/1.1 var(--serif);letter-spacing:-.025em;margin:0 0 8px;color:#352516}
+.about .about-award h4{font-size:clamp(1.05rem,2vw,1.4rem);line-height:1.4;margin:0;color:#352516;max-width:32ch;text-wrap:pretty}
+.about .about-award .award-detail{font-size:1rem;line-height:1.5;margin:0;color:#59452e}
+.about .about-award::after{animation:recognition-glint 1.1s ease-out both;animation-timeline:view();animation-range:entry 10% cover 55%;background:linear-gradient(115deg,transparent 40%,#fff8 50%,transparent 60%);pointer-events:none}
+@keyframes recognition-glint{from{transform:translateX(-120%)}to{transform:translateX(120%)}}
+@supports not (animation-timeline:view()){.about .about-award::after{animation:none;display:none}}
+@media(prefers-reduced-motion:reduce){.about .about-award::after{animation:none!important;display:none}}
+@media(max-width:599px){.about .about-award{padding:24px;gap:10px}.about .about-award .award-placement{margin-bottom:4px}}

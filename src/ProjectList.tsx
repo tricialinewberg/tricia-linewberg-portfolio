@@ -1,110 +1,47 @@
+import {useEffect,useRef,useState} from 'react';
+import type {CSSProperties} from 'react';
 import {Asset} from './components';
 import type {Copy,Locale} from './locales';
 import {projects} from './projects';
 
-const bitcoinLinks = {
- 'pt-br': {design:'Design System no Figma',storybook:'Storybook',github:'Código no GitHub',label:'Recursos do projeto'},
- en: {design:'Design System in Figma',storybook:'Storybook',github:'Source on GitHub',label:'Project resources'},
- es: {design:'Sistema de diseño en Figma',storybook:'Storybook',github:'Código en GitHub',label:'Recursos del proyecto'},
-} satisfies Record<Locale,{design:string;storybook:string;github:string;label:string}>;
-
-const projectCategories = {
-  "satra-wallet": {
-    "pt-br": "1º lugar no Hack4Freedom · Mobile App",
-    "en": "1st place at Hack4Freedom · Mobile App",
-    "es": "1.er lugar en Hack4Freedom · App móvil"
-  },
-  "agrofield": {
-    "pt-br": "Product Design · B2B SaaS",
-    "en": "Product Design · B2B SaaS",
-    "es": "Diseño de producto · SaaS B2B"
-  },
-  "aquawatch": {
-    "pt-br": "Wearable UX · Product Design",
-    "en": "Wearable UX · Product Design",
-    "es": "UX para wearables · Diseño de producto"
-  },
-  "ifood-drone": {
-    "pt-br": "Inovação · Estratégia de Produto",
-    "en": "Innovation · Product Strategy",
-    "es": "Innovación · Estrategia de producto"
-  },
-  "once-upon-a-bitcoin": {
-    "pt-br": "Design System · Design to Code",
-    "en": "Design System · Design to Code",
-    "es": "Sistema de diseño · Diseño a código"
-  },
-  "avec-redesign": {
-    "pt-br": "Auditoria de Usabilidade · UX/UI Redesign",
-    "en": "Usability Audit · UX/UI Redesign",
-    "es": "Auditoría de usabilidad · Rediseño UX/UI"
-  },
-  "bitcoin-beauty-school": {
-    "pt-br": "UX Educacional · Design Conversacional",
-    "en": "Educational UX · Conversational Design",
-    "es": "UX educativa · Diseño conversacional"
-  },
-  "sena-pinheiro": {
-    "pt-br": "Web Design · Desenvolvimento Front-end",
-    "en": "Web Design · Front-end Development",
-    "es": "Diseño web · Desarrollo front-end"
-  }
-} satisfies Record<(typeof projects)[number]['id'], Record<Locale,string>>;
-
-/** Projects with multiple destinations use separate, keyboard-accessible links. */
-export function ProjectList({t,locale}:{t:Copy;locale:Locale}) {
- return (
-  <div className="project-list">{projects.map((p,i)=><article className={`project project--${p.id}`} key={p.id}>
-   {p.id==='satra-wallet'?<div className="project-link">
-    <a className="project-image" href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`${t.cover} ${p.name} — ${t.viewCase} — ${t.newTab}`}><Asset src={p.image} alt="" fallback={t.missingCover}/></a>
-    <div className="project-copy"><p className="project-category">{projectCategories[p.id][locale]}</p><h3 id={`${p.id}-title`}>{p.name}</h3><p>{t.descriptions[i]}</p>
-     <a className="case-link" href={p.url} target="_blank" rel="noopener noreferrer">{t.viewCase}<span aria-hidden="true">↗</span><span className="sr-only"> — {p.name} — {t.newTab}</span></a>
-     <div className="project-actions bitcoin-resources satra-resources" role="group" aria-label={bitcoinLinks[locale].label}>
-      {([{label:bitcoinLinks[locale].github,url:'https://github.com/tricialinewberg/SATRAWALLET'},{label:bitcoinLinks[locale].design,url:'https://www.figma.com/design/mlmBUPPxBlezY2NFeIKWrB/'}]).map(link=><a key={link.url} className="case-link" href={link.url} target="_blank" rel="noopener noreferrer">{link.label}<span aria-hidden="true">↗</span><span className="sr-only"> — {p.name} — {t.newTab}</span></a>)}
-     </div>
-    </div>
-   </div>:p.id==='bitcoin-beauty-school'?<div className="project-link">
-    <a className="project-image" href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`${t.cover} ${p.name} — ${t.viewCase} — ${t.newTab}`}><Asset src={p.image} alt="" fallback={t.missingCover}/></a>
-    <div className="project-copy"><p className="project-category">{projectCategories[p.id][locale]}</p><h3 id={`${p.id}-title`}>{p.name}</h3><p>{t.descriptions[i]}</p>
-     <a className="case-link" href={p.url} target="_blank" rel="noopener noreferrer">{t.viewCase}<span aria-hidden="true">↗</span><span className="sr-only"> — {p.name} — {t.newTab}</span></a>
-     <div className="project-actions bitcoin-resources beauty-resources" role="group" aria-label={bitcoinLinks[locale].label}>
-      {([{label:bitcoinLinks[locale].github,url:'https://github.com/tricialinewberg/Bitcoin-Beauty-School'},{label:bitcoinLinks[locale].design,url:'https://www.figma.com/design/8s38gKBjlSFw2vvFAToxmW/'}]).map(link=><a key={link.url} className="case-link" href={link.url} target="_blank" rel="noopener noreferrer">{link.label}<span aria-hidden="true">↗</span><span className="sr-only"> — {p.name} — {t.newTab}</span></a>)}
-     </div>
-    </div>
-   </div>:p.id==='once-upon-a-bitcoin'?<div className="project-link">
-    <a className="project-image" href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`${t.cover} ${p.name} — ${t.exploreWebsite} — ${t.newTab}`}><Asset src={p.image} alt="" fallback={t.missingCover}/></a>
-    <div className="project-copy"><p className="project-category">{projectCategories[p.id][locale]}</p><h3 id={`${p.id}-title`}>{p.name}</h3><p>{t.descriptions[i]}</p>
-     <a className="case-link" href={p.url} target="_blank" rel="noopener noreferrer">{t.exploreWebsite}<span aria-hidden="true">↗</span><span className="sr-only"> — {p.name} — {t.newTab}</span></a>
-     <div className="project-actions bitcoin-resources" role="group" aria-label={bitcoinLinks[locale].label}>
-      {([{label:bitcoinLinks[locale].design,url:'https://www.figma.com/design/ymk8mOreSYNOhCAarhuQ6F/?node-id=96-1619'},{label:bitcoinLinks[locale].storybook,url:'https://once-upon-a-bitcoin-storybook.vercel.app/'},{label:bitcoinLinks[locale].github,url:'https://github.com/tricialinewberg/once-upon-a-bitcoin'}]).map(link=><a key={link.url} className="case-link" href={link.url} target="_blank" rel="noopener noreferrer">{link.label}<span aria-hidden="true">↗</span><span className="sr-only"> — {p.name} — {t.newTab}</span></a>)}
-     </div>
-    </div>
-   </div>:p.id==='agrofield'?<div className="project-link">
-    <a className="project-image" href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`${t.cover} ${p.name} — ${t.exploreProject} — ${t.newTab}`}><Asset src={p.image} alt="" fallback={t.missingCover}/></a>
-    <div className="project-copy"><p className="project-category">{projectCategories[p.id][locale]}</p><h3 id={`${p.id}-title`}>{p.name}</h3><p>{t.descriptions[i]}</p>
-     <a className="case-link" href={p.url} target="_blank" rel="noopener noreferrer">{t.exploreProject}<span aria-hidden="true">↗</span><span className="sr-only"> — {p.name} — {t.newTab}</span></a>
-     <div className="project-actions bitcoin-resources" role="group" aria-label={bitcoinLinks[locale].label}>
-       <a className="case-link" href="https://www.figma.com/design/RkvdVt8YDMc5H7oYUA5c0N/" target="_blank" rel="noopener noreferrer">{bitcoinLinks[locale].design}<span aria-hidden="true">↗</span><span className="sr-only"> — {p.name} — {t.newTab}</span></a>
-     </div>
-    </div>
-   </div>:p.id==='aquawatch'?<div className="project-link">
-<a className="project-image" href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`${t.cover} ${p.name} — ${t.exploreProject} — ${t.newTab}`}><Asset src={p.image} alt="" fallback={t.missingCover}/></a>
-<div className="project-copy"><p className="project-category">{projectCategories[p.id][locale]}</p><h3 id={`${p.id}-title`}>{p.name}</h3><p>{t.descriptions[i]}</p>
-<a className="case-link" href={p.url} target="_blank" rel="noopener noreferrer">{{'pt-br':'Testar protótipo',en:'Try interactive prototype',es:'Probar prototipo'}[locale]}<span aria-hidden="true">↗</span><span className="sr-only"> — {t.newTab}</span></a>
-<div className="project-actions bitcoin-resources" role="group" aria-label={bitcoinLinks[locale].label}>
-{([{label:bitcoinLinks[locale].design,url:'https://www.figma.com/design/SfCZ282jGtmuRXsWhNgRkk/'},{label:bitcoinLinks[locale].github,url:'https://github.com/tricialinewberg/CaseStudyWearOS'}]).map(link=><a key={link.url} className="case-link" href={link.url} target="_blank" rel="noopener noreferrer">{link.label}<span aria-hidden="true">↗</span><span className="sr-only"> — {p.name} — {t.newTab}</span></a>)}
-</div></div></div>:p.id==='ifood-drone'?<div className="project-link">
-     <a className="project-image" href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`${t.cover} ${p.name} — ${t.exploreProject} — ${t.newTab}`}><Asset src={p.image} alt="" fallback={t.missingCover}/></a>
-     <div className="project-copy"><p className="project-category">{projectCategories[p.id][locale]}</p><h3 id={`${p.id}-title`}>{p.name}</h3><p>{t.descriptions[i]}</p>
-      <a className="case-link" href={p.url} target="_blank" rel="noopener noreferrer">{t.exploreProject}<span aria-hidden="true">↗</span><span className="sr-only"> — {p.name} — {t.newTab}</span></a>
-      <div className="project-actions bitcoin-resources" role="group" aria-label={bitcoinLinks[locale].label}>
-       <a className="case-link" href="https://www.figma.com/design/m3vodx4bw6YMFY6prJYRWi/" target="_blank" rel="noopener noreferrer">{bitcoinLinks[locale].design}<span aria-hidden="true">↗</span><span className="sr-only"> — {p.name} — {t.newTab}</span></a>
-      </div>
-     </div>
-    </div>:<a className="project-link" href={p.url} target="_blank" rel="noopener noreferrer" aria-labelledby={`${p.id}-title ${p.id}-link`}>
-    <div className="project-image"><Asset src={p.image} alt="" fallback={t.missingCover}/></div>
-    <div className="project-copy"><p className="project-category">{projectCategories[p.id][locale]}</p><h3 id={`${p.id}-title`}>{p.name}</h3><p>{t.descriptions[i]}</p><span className="case-link" id={`${p.id}-link`}>{p.id==='sena-pinheiro'?t.exploreWebsite:t.view}<span aria-hidden="true">↗</span><span className="sr-only"> — {t.newTab}</span></span></div>
-   </a>}
-  </article>)}</div>
- );
+type Resource={kind:'demo'|'case'|'design'|'github'|'storybook';url?:string};
+const config=[
+ {id:'satra-wallet',color:'#a8bfd6',ink:'#172d48',wide:true,resources:[{kind:'case'},{kind:'design',url:'https://www.figma.com/design/mlmBUPPxBlezY2NFeIKWrB/'},{kind:'github',url:'https://github.com/tricialinewberg/SATRAWALLET'}]},
+ {id:'ifood-drone',color:'#ad172b',ink:'#fff',resources:[{kind:'demo'},{kind:'design',url:'https://www.figma.com/design/m3vodx4bw6YMFY6prJYRWi/'},{kind:'github',url:'https://github.com/tricialinewberg/ifood-drone-conceito'}]},
+ {id:'agrofield',color:'#294d36',ink:'#fff',resources:[{kind:'demo'},{kind:'design',url:'https://www.figma.com/design/RkvdVt8YDMc5H7oYUA5c0N/'}]},
+ {id:'aquawatch',color:'#0d3044',ink:'#fff',wide:true,resources:[{kind:'demo'},{kind:'design',url:'https://www.figma.com/design/SfCZ282jGtmuRXsWhNgRkk/'},{kind:'github',url:'https://github.com/tricialinewberg/CaseStudyWearOS'}]},
+ {id:'once-upon-a-bitcoin',color:'#e9c8a2',ink:'#492e1b',resources:[{kind:'demo'},{kind:'design',url:'https://www.figma.com/design/ymk8mOreSYNOhCAarhuQ6F/'},{kind:'storybook',url:'https://once-upon-a-bitcoin-storybook.vercel.app/'},{kind:'github',url:'https://github.com/tricialinewberg/once-upon-a-bitcoin'}]},
+ {id:'bitcoin-beauty-school',color:'#943d58',ink:'#fff',resources:[{kind:'case'},{kind:'design',url:'https://www.figma.com/design/8s38gKBjlSFw2vvFAToxmW/'},{kind:'github',url:'https://github.com/tricialinewberg/Bitcoin-Beauty-School'}]},
+ {id:'acotar-atlas',color:'#101d2a',ink:'#f3e5c4',wide:true,resources:[{kind:'demo',url:'https://acotar-atlas.vercel.app/'},{kind:'design'}]},
+ {id:'sena-pinheiro',color:'#253345',ink:'#fff',resources:[{kind:'demo'},{kind:'design'}]}
+] as const satisfies readonly {id:string;color:string;ink:string;wide?:boolean;resources:readonly Resource[]}[];
+const labels={
+ 'pt-br':{demo:'Explorar experiência',case:'Ver case no Behance',design:'Design System no Figma',github:'Código no GitHub',storybook:'Storybook',soon:'Em breve',details:'Ver detalhes',acotar:'Atlas literário 3D interativo, com exploração e controle de spoilers. Projeto de fãs independente, não oficial e sem fins comerciais.'},
+ en:{demo:'Explore experience',case:'View Behance case',design:'Design System in Figma',github:'Source on GitHub',storybook:'Storybook',soon:'Coming soon',details:'View details',acotar:'Interactive 3D literary atlas with exploration and spoiler controls. Independent, unofficial, non-commercial fan project.'},
+ es:{demo:'Explorar experiencia',case:'Ver caso en Behance',design:'Sistema de diseño en Figma',github:'Código en GitHub',storybook:'Storybook',soon:'Próximamente',details:'Ver detalles',acotar:'Atlas literario 3D interactivo con exploración y control de spoilers. Proyecto de fans independiente, no oficial y sin fines comerciales.'}
+};
+const detailImages:Record<string,string[]> = {"satra-wallet":["/images/satra-pin.png","/images/satra-home.png","/images/satra-send.png"],"bitcoin-beauty-school":["https://raw.githubusercontent.com/tricialinewberg/Bitcoin-Beauty-School/main/design/screens/Onboarding%201.png","https://raw.githubusercontent.com/tricialinewberg/Bitcoin-Beauty-School/main/design/screens/Home.png","https://raw.githubusercontent.com/tricialinewberg/Bitcoin-Beauty-School/main/design/screens/Belle%20Chat.png"],"aquawatch":["/images/aqua-current.png"],"ifood-drone":["/images/ifood-experience.webp"],"once-upon-a-bitcoin":["https://raw.githubusercontent.com/tricialinewberg/once-upon-a-bitcoin/main/docs/design-system/references/homepage-1440.png"],"agrofield":["/images/agro-hello.png"],"acotar-atlas":["/images/acotar-starfall.webp"]};
+const categories=['Product Design · Fintech','Service Design · Product Strategy','Product Design · B2B SaaS','Wearable UX · Product Design','Design System · Educational UX','Mobile · Conversational UX','Immersive Design · Web 3D','Web Design · Front-end'];
+function AgroPreview(){return <div className="agro-product-preview" role="img" aria-label="AgroField: Bom dia, Ana! — resumo demonstrativo do dia"><div className="agro-eyebrow">Seu dia no campo</div><strong className="agro-title">Bom dia, Ana!</strong><p>Aqui está o resumo do seu dia.</p><div className="agro-stats"><div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m8 13 2 2 5-5M8 18h8"/></svg><b>0</b><small>Visitas hoje</small></div><div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6M17 14a5 5 0 0 1 4 5v1"/></svg><b>1</b><small>Clientes na carteira</small></div></div><span className="agro-visit"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11v1a7 7 0 0 0 14 0v-1M12 19v3M9 22h6"/></svg> Registrar visita</span></div>}
+function IfoodPreview(){return <div className="ifood-product-preview ifood-native" role="img" aria-label="Prévia ilustrativa da interface de rastreamento do iFood Drone"><div className="ifood-preview-bar"><span>‹ Conceito</span><strong>iFood Drone</strong><span>Simulação</span></div><div className="ifood-preview-body"><strong className="ifood-preview-heading">Acompanhar pedido</strong><section className="ifood-preview-panel"><div className="ifood-preview-meta"><span>Pedido DEMO-001</span><span>Entrega por drone</span></div><div className="ifood-preview-eta">◷ 4–8 min</div><strong className="ifood-preview-status">Em transporte aéreo</strong><p>Seu pedido está indo direto do restaurante ao local de recebimento.</p><svg className="ifood-preview-map" viewBox="0 0 320 126" aria-hidden="true"><rect width="320" height="126" fill="#e5e3da"/><path d="M120 0H204L155 126H77Z" fill="#b5dce9"/><path d="M0 0H76L96 39L26 60L0 42ZM248 82L320 60V126H221Z" fill="#d0dfc1"/><g stroke="#fff" strokeWidth="5" fill="none"><path d="M-20 18L340 106M-10 80L315 10M19 0L91 126M236 0L282 126"/></g><path d="M37 65H283" stroke="#c8102e" strokeDasharray="5 4" strokeWidth="3"/><g fill="#fff" stroke="#c8102e"><circle cx="37" cy="65" r="10"/><circle cx="283" cy="65" r="10"/></g><g stroke="#c8102e" fill="none" strokeWidth="1.5"><path d="M32 64h10v6H32zM31 64l2-4h8l2 4M278 65l5-5 5 5v5h-10z"/></g><circle cx="199" cy="65" r="13" fill="#c8102e" stroke="white" strokeWidth="2"/><g stroke="white" strokeWidth="1.4" fill="none"><path d="M193 59l12 12m0-12-12 12"/><circle cx="193" cy="59" r="2.5"/><circle cx="205" cy="59" r="2.5"/><circle cx="193" cy="71" r="2.5"/><circle cx="205" cy="71" r="2.5"/></g></svg><div className="ifood-preview-meta"><span>Restaurante</span><span>Rota aérea ilustrativa</span><span>Recebimento</span></div></section><div className="ifood-preview-step"><span>✓</span><div><b>Pedido coletado</b><small>Concluída</small></div></div><div className="ifood-preview-step current"><span>5</span><div><b>Em transporte aéreo</b><small>Etapa atual</small></div></div></div></div>}
+export function ProjectList({t,locale}:{t:Copy;locale:Locale}){
+ const [active,setActive]=useState<number|null>(null);
+ const dialog=useRef<HTMLDialogElement>(null);
+ const trigger=useRef<HTMLButtonElement|null>(null);
+ const l=labels[locale];
+ const items=config.map((c,i)=>{
+  const index=projects.findIndex(p=>p.id===c.id);
+  const p=projects[index];
+  return {config:c,name:p?.name??'The ACOTAR Atlas',image:p?.image??null,url:p?.url??'https://acotar-atlas.vercel.app/',description:p?t.descriptions[index]:l.acotar,category:categories[i]};
+ });
+ const selected=active===null?null:items[active];
+ useEffect(()=>{if(active!==null&&!dialog.current?.open){dialog.current?.showModal();dialog.current?.querySelector<HTMLButtonElement>('.dialog-close')?.focus();}},[active]);
+ return <><div className="project-list bento-grid">{items.map((p,i)=><article key={p.config.id} className={'bento-item bento--'+p.config.id+' '+('wide' in p.config?'bento-wide':'')} style={{'--project-color':p.config.color,'--project-ink':p.config.ink} as CSSProperties}>
+ <button className="bento-trigger" type="button" aria-haspopup="dialog" aria-expanded={active===i} aria-label={p.name+' — '+l.details} onClick={e=>{trigger.current=e.currentTarget;setActive(i);}}>
+ {p.image?<div className="bento-art"><Asset src={p.image} alt="" fallback={t.missingCover}/></div>:<div className="bento-art atlas-cover-final"><Asset src="/images/acotar-cover.svg" alt="" fallback={t.missingCover}/></div>}
+ <div className="bento-copy"><span className="bento-category">{p.category}</span><h3>{p.name}</h3>{i===0&&<span className="bento-award">{t.featured}</span>}<span className="bento-action">{l.details} <span aria-hidden="true">＋</span></span></div>
+ <span className="card-reveal" aria-hidden="true">{Array.from({length:9},(_,j)=><i key={j} style={{"--spark-angle":`${j*40}deg`,"--spark-delay":`${j%3*25}ms`} as CSSProperties}>✦</i>)}</span></button></article>)}<div className="bento-soon"><span aria-hidden="true">✧</span><span>{l.soon}</span></div></div>
+ <dialog ref={dialog} className={`project-dialog ${selected?'dialog--'+selected.config.id:''}`} aria-labelledby="project-dialog-title" onClose={()=>{setActive(null);trigger.current?.focus();}} onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close();}}>
+ {selected&&<div className="project-dialog-inner"><span className="dialog-magic-reveal" aria-hidden="true">{Array.from({length:12},(_,j)=><i key={j} style={{"--spark-angle":`${j*30}deg`,"--spark-delay":`${j%4*25}ms`} as CSSProperties}>✦</i>)}</span><button className="dialog-close" type="button" aria-label={t.close} onClick={()=>dialog.current?.close()}>×</button><div className={`dialog-art ${detailImages[selected.config.id]?.length>1?"dialog-gallery":""}`} style={{background:selected.config.color}}>{selected.config.id==='agrofield'?<AgroPreview/>:selected.config.id==='ifood-drone'?<IfoodPreview/>:detailImages[selected.config.id]?detailImages[selected.config.id].map((src,i)=><Asset key={src} src={src} alt={`${selected.name} — ${i+1}`} fallback={t.missingCover}/>):selected.image?<Asset src={selected.image} alt="" fallback={t.missingCover}/>:<span aria-hidden="true">✦</span>}</div><div className="dialog-content"><div className="dialog-ornament" aria-hidden="true">✧ ── ✦ ── ✧</div><p className="dialog-category">{selected.category}</p><h2 id="project-dialog-title">{selected.name}</h2><p className="dialog-description">{selected.description}</p><div className="dialog-resources">{(selected.config.resources as readonly Resource[]).map(r=>{const url=r.url??(r.kind==='demo'||r.kind==='case'?selected.url:undefined);return url?<a key={r.kind} href={url} target="_blank" rel="noopener noreferrer"><span className="resource-label"><span className="resource-icon" aria-hidden="true">{({demo:"▷",case:"▤",design:"◇",github:"⌘",storybook:"▧"})[r.kind]}</span>{l[r.kind]}</span><span aria-hidden="true">↗</span><span className="sr-only"> — {t.newTab}</span></a>:<div key={r.kind} className="resource-unavailable">{l[r.kind]} <small>{l.soon}</small></div>;})}</div></div></div>}
+ </dialog></>;
 }

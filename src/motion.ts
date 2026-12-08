@@ -82,7 +82,7 @@ export function useTheatricalMotion() {
      x=event.clientX;y=event.clientY;enabled=true;
      document.body.classList.add('wand-ready');cursor.classList.add('visible');
      cursor.classList.toggle('interactive',!!target?.closest('a, button, [role="button"]'));
-     active=target?.closest<HTMLElement>('.ticket, .project-link, .competencies li, .about-award, .portrait')||null;
+     active=target?.closest<HTMLElement>('.ticket, .project-link, .portrait')||null;
      if(!frame)frame=requestAnimationFrame(render);
      const now=performance.now();
      if(now-lastTime<38||Math.hypot(x-lastX,y-lastY)<5)return;
