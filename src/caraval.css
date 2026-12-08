@@ -277,3 +277,25 @@ body:has(.project-dialog[open]){overflow:hidden}
 .ifood-preview-step.current{background:#fbe9ec;color:#9d0d24}
 .ifood-preview-step.current>span{background:#c8102e;color:white}
 @media(max-width:599px){.ifood-native{max-width:360px}.ifood-preview-body{padding:12px}.ifood-preview-bar{padding:10px}.ifood-preview-panel{padding:10px}}
+
+/* V8: immediate activation, theatrical entrance, non-interactive credentials. */
+.atlas-cover{background:#101d2a;overflow:hidden}
+.atlas-cover>svg{display:block;width:100%;height:100%;position:absolute;inset:0}
+.bento-trigger{cursor:pointer;touch-action:manipulation}
+.bento-action{font-weight:600}
+.bento-action>span{display:grid;place-items:center;width:32px;height:32px;border:1px solid currentColor;border-radius:50%;flex:none;transition:transform .2s}
+.bento-trigger:active .bento-action>span{transform:scale(.87)}
+.bento-trigger:focus-visible{outline:3px solid #f1d18e;outline-offset:-4px}
+.competencies li,.about-award{cursor:default!important;transform:none!important;transition:none!important}
+.competencies li:hover{background:#ffffff06;color:#f8f3ea;box-shadow:none}
+.project-dialog[open]{animation:atlas-dialog-enter 420ms cubic-bezier(.18,.8,.2,1) both;transform-origin:center bottom}
+.project-dialog[open]::backdrop{animation:veil-reveal 220ms ease-out both}
+.project-dialog-inner{position:relative;isolation:isolate}
+.dialog-magic-reveal{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3;display:grid;place-items:center}
+.dialog-magic-reveal i{position:absolute;top:24%;left:50%;color:#fff0ba;text-shadow:0 0 8px #b8842f,0 0 16px #e5c77d;font-style:normal;font-size:20px;opacity:0}
+.project-dialog[open] .dialog-magic-reveal i{animation:atlas-spark 520ms ease-out var(--spark-delay) both}
+@keyframes atlas-spark{0%{opacity:0;transform:rotate(var(--spark-angle)) translateX(0) scale(.3)}20%{opacity:1}100%{opacity:0;transform:rotate(var(--spark-angle)) translateX(clamp(95px,24vw,230px)) scale(.45)}}
+@keyframes atlas-dialog-enter{from{opacity:.72;transform:translateY(38px) scale(.97)}to{opacity:1;transform:none}}
+.project-dialog[open] .dialog-content{animation:detail-rise 350ms 40ms cubic-bezier(.16,1,.3,1) both}
+@media(min-width:600px){.project-dialog[open]{transform-origin:center center}}
+@media(prefers-reduced-motion:reduce){.project-dialog[open],.project-dialog[open]::backdrop,.project-dialog[open] .dialog-content,.project-dialog[open] .dialog-magic-reveal i{animation:none!important}.dialog-magic-reveal{display:none}}
