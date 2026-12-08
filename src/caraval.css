@@ -50,3 +50,79 @@ body:has(.project-dialog[open]){overflow:hidden}
 @media(max-width:599px){.hero-inner{text-align:center}.hero .intro,.hero-subtitle{margin-inline:auto}.hero .portrait{max-width:300px}.bento-copy h3{font-size:clamp(1.1rem,4.5vw,1.5rem)}.bento-wide .bento-copy h3{font-size:1.9rem}.project-dialog{margin:auto 0 0;width:100%;max-width:none;border-radius:16px 16px 0 0;max-height:90dvh}.bento-category{font-size:.68rem}.bento-action{font-size:.75rem}}
 @media(max-width:340px){.bento-grid{grid-template-columns:1fr}.bento-wide{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){.bento-trigger{transition:none}}
+
+/* Second iteration: editorial identity, art direction and intentional desktop layout. */
+.header{background:#2a1a30;color:#f8f3ea;--tella-hover:#f4d89a;--tella-soft:#49324e}
+.header-inner{border-bottom:0;min-height:78px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;white-space:nowrap}
+.brand-mark{font-size:1.35rem;color:#e3c17c;line-height:1}
+.brand-wordmark{font-family:var(--serif);font-size:clamp(1.05rem,2.3vw,1.85rem);font-weight:600;line-height:1.05;letter-spacing:-.025em}
+.brand-wordmark span{display:block}
+.languages a{font-size:.85rem;color:inherit;min-width:36px}
+.languages a[aria-current]{color:#f4d89a}
+.header .languages{background:transparent;border-color:#806b81}
+.header .menu-toggle{color:#f8f3ea}
+.hero{background-image:radial-gradient(ellipse at 85% 60%,#ead7a650,transparent 55%),linear-gradient(115deg,#fcf8f0,#f8f3ea)}
+.hero-role{font-size:clamp(1rem,2vw,1.35rem);font-weight:700;color:#2a1a30;margin-top:24px;line-height:1.35}
+.hero-subtitle{margin-top:10px;color:#453349;font-weight:500;max-width:43ch;line-height:1.6}
+.hero .designer-name{color:#2a1a30;background:none}
+.hero .portrait{clip-path:none;animation:none}
+.credibility{background:#2a1a30;color:#f8f3ea;border-color:#b08a57}
+.marquee-magic{color:#e6c580}
+.marquee-control{position:relative;left:auto;opacity:1;pointer-events:auto;background:#2a1a30;color:#f8f3ea;margin-inline:12px}
+.bento-trigger{display:grid;grid-template-rows:auto 1fr;isolation:isolate}
+.bento-art{aspect-ratio:16/10;position:relative;display:grid;place-items:center}
+.bento-art .asset{display:block;min-height:0;min-width:0;max-width:100%;max-height:100%;position:absolute;inset:0}
+.bento-art img{display:block;min-width:0;min-height:0;max-height:100%;object-fit:contain;object-position:center}
+.bento-wide .bento-art{aspect-ratio:16/9}
+.bento--satra-wallet .bento-art{aspect-ratio:3/2}
+.bento--satra-wallet .bento-art img,.bento--aquawatch .bento-art img{object-fit:contain}
+.bento--ifood-drone .bento-art img{object-fit:cover;object-position:78% center}
+.bento--agrofield .bento-art img{object-fit:cover;object-position:center}
+.bento--once-upon-a-bitcoin .bento-art img,.bento--bitcoin-beauty-school .bento-art img{object-fit:cover;object-position:center}
+.bento--sena-pinheiro .bento-art img{object-fit:contain}
+.bento-copy{width:100%;min-width:0;gap:8px}
+.bento-category{min-height:2.8em}
+.bento-wide .bento-category{min-height:0}
+.bento-copy h3{margin:0}
+.bento-action{padding-top:10px}
+.bento-trigger::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;background:linear-gradient(115deg,transparent 30%,#ffe6a54d 49%,transparent 68%);background-size:260% 100%;background-position:150% 0}
+.bento-trigger:hover::after{opacity:1;animation:magic-sweep .75s ease-out both}
+.bento-trigger:active{box-shadow:inset 0 0 0 3px #f4d89a}
+@keyframes magic-sweep{to{background-position:-50% 0}}
+.project-dialog{width:min(900px,calc(100% - 36px));border:1px solid #b08a57;box-shadow:0 0 0 5px #d8b87522,0 25px 100px #160d1dcc}
+.project-dialog[open]{animation:dialog-reveal .38s cubic-bezier(.16,1,.3,1) both}
+.project-dialog[open]::backdrop{animation:veil-reveal .32s ease-out both;background:#211326bb}
+@keyframes dialog-reveal{from{opacity:0;transform:translateY(22px) scale(.97);box-shadow:0 0 40px #e6c58088}to{opacity:1;transform:none}}
+@keyframes veil-reveal{from{opacity:0}to{opacity:1}}
+.project-dialog-inner{padding:0;display:grid;grid-template-columns:minmax(0, .95fr) minmax(0,1.05fr)}
+.dialog-art{min-height:240px;display:grid;place-items:center;overflow:hidden}
+.dialog-art .asset{width:100%;height:100%;background:transparent}
+.dialog-art img{object-fit:contain}
+.dialog-art>span{color:#e6c580;font-size:3rem}
+.dialog-content{padding:36px;min-width:0}
+.dialog-close{z-index:2;background:#f8f3ea;color:#2a1a30;border-color:#a77a36}
+.dialog-category{font-weight:600}
+.dialog-resources a:first-child{background:#2a1a30;color:#f8f3ea}
+.about{background:#2a1a30;background-image:radial-gradient(ellipse at 90% 0%,#49324e,transparent 65%);color:#f8f3ea}
+.about .about-lead{color:#eee2e8}
+.about h2,.about-achievements h3{font-family:var(--serif);color:#f8f3ea;font-weight:600}
+.competencies li{background:#ffffff06;color:#f8f3ea;border-color:#b08a5780;min-height:76px;border-radius:4px;font-weight:500;gap:10px}
+.competencies li::before{content:'✦';color:#e6c580;flex:none}
+@media(hover:hover){.competencies li:hover{background:#49324e;color:#fff}}
+.about-award{text-align:center;border-radius:4px;border:1px solid #c5a059;background:linear-gradient(130deg,#f7e9c7,#fff8e8 50%,#dfc27f)}
+.award-emblem{display:block;color:#765029;font-size:1.4rem;margin-bottom:6px}
+.about-award .award-placement{font-family:var(--serif);font-weight:600;margin-bottom:12px}
+.contact{background:#f8f3ea;background-image:none;padding:64px 0}
+.contact .contact-inner{border:1px solid #b08a57;padding:32px 20px;outline:1px solid #d4bd93;outline-offset:-7px}
+.contact .contact-inner h2{color:#2a1a30}
+.contact .contact-invitation{color:#453349}
+.contact .contact-links a{border:1px solid #b08a57;border-radius:4px;padding:10px 16px;text-decoration:none;color:#2a1a30}
+.footer{background:#2a1a30;background-image:none;color:#f8f3ea;border-top:1px solid #b08a57;display:grid;gap:8px;padding:30px 18px;text-align:center}
+.footer>span{color:#e6c580}
+.footer strong{font-family:var(--serif);font-size:1.7rem;font-weight:600}
+.footer p{font-size:.85rem;color:#e2d6df}
+@media(min-width:850px){.brand-wordmark span{display:inline}.header-inner{min-height:84px}.hero-inner{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);min-height:580px;padding-block:64px}.hero .portrait{max-width:460px}.bento-grid{grid-template-columns:repeat(12,minmax(0,1fr))}.bento-item,.bento-soon{grid-column:span 6}.bento-wide{grid-column:1/-1}.bento-wide .bento-trigger{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);grid-template-rows:1fr;align-items:stretch}.bento-wide .bento-art{aspect-ratio:16/10;min-height:260px}.bento-wide .bento-copy{justify-content:center}.bento-wide .bento-action{margin-top:20px}.bento--sena-pinheiro .bento-art{aspect-ratio:16/7}}
+@media(max-width:599px){.brand{gap:5px}.brand-wordmark{font-size:1.1rem}.brand-mark{font-size:1rem}.header-inner{gap:5px}.languages{gap:0}.languages a{width:30px;min-width:30px}.hero-inner{padding-block:32px 40px}.hero-role{margin-top:18px}.hero-subtitle{margin-inline:auto}.hero .portrait{max-width:300px}.bento-copy{padding:12px}.bento-category{font-size:.72rem}.project-dialog{width:100%;margin:auto 0 0;max-height:90dvh;border-radius:18px 18px 0 0}.project-dialog-inner{display:block}.dialog-art{height:120px;min-height:0}.dialog-content{padding:20px}.project-dialog h2{margin-top:8px}.dialog-resources{margin-top:18px}.dialog-close{top:10px;right:10px}.contact .contact-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.contact .contact-links a{justify-content:center}}
+@media(max-width:360px){.brand-mark{display:none}.brand-wordmark{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){.project-dialog[open],.project-dialog[open]::backdrop,.bento-trigger::after{animation:none!important;transition:none!important}}
