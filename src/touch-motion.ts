@@ -1,6 +1,6 @@
 /** Pointer activation enhancement: never capture pointers, cancel native events or follow a drag. */
 export function setupTouchFeedback(reduced:MediaQueryList) {
- const selector='.ticket, .competencies li, .about-award, .project-link, .contact-links a';
+ const selector='.ticket, .project-link, .contact-links a';
  let pending:{id:number;target:HTMLElement;x:number;y:number;time:number}|null=null;
  const timers=new Map<HTMLElement,ReturnType<typeof setTimeout>>();
  const animations=new Set<Animation>();
@@ -52,7 +52,7 @@ export function setupTouchFeedback(reduced:MediaQueryList) {
   clearTimeout(timers.get(tap.target));
   tap.target.classList.add('touch-lit');
   timers.set(tap.target,setTimeout(()=>{tap.target.classList.remove('touch-lit');timers.delete(tap.target);},950));
-  if(tap.target.matches('.ticket, .competencies li, .about-award'))burst(event.clientX,event.clientY);
+  if(tap.target.matches('.ticket'))burst(event.clientX,event.clientY);
  };
  const preference=()=>{if(reduced.matches)clearParticles();};
  const reset=()=>{cancel();clearParticles();timers.forEach((timer,target)=>{clearTimeout(timer);target.classList.remove('touch-lit');});timers.clear();};
