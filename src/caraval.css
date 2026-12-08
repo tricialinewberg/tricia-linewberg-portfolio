@@ -236,3 +236,23 @@ body:has(.project-dialog[open]){overflow:hidden}
 .dialog--satra-wallet .dialog-gallery .asset img{max-height:30dvh}
 .dialog--ifood-drone .dialog-art .asset img,.dialog--acotar-atlas .dialog-art .asset img{max-height:30dvh}
 }
+
+/* V6 — product excerpts, not design-system boards. */
+.dialog--agrofield .dialog-art{background:#f5f4ed!important;padding:clamp(14px,3vw,28px)}
+.agro-product-preview{box-sizing:border-box;width:100%;position:relative;isolation:isolate;overflow:hidden;text-align:left;color:white;border-radius:24px;padding:clamp(18px,4vw,28px);font:15px/1.5 system-ui,sans-serif;background:radial-gradient(ellipse at 105% 100%,#426e43 0,transparent 65%),linear-gradient(125deg,#102f24,#1e5138)}
+.agro-product-preview::after{content:"";position:absolute;z-index:-1;right:-50px;bottom:-110px;width:250px;height:210px;border:1px solid #99b77a66;border-radius:50%;box-shadow:0 0 0 12px #99b77a16,0 0 0 24px #99b77a16,0 0 0 36px #99b77a16,0 0 0 48px #99b77a16;transform:rotate(-25deg)}
+.agro-eyebrow{font-size:11px;letter-spacing:1.7px;text-transform:uppercase;font-weight:750;color:#e1f2cf}
+.agro-title{display:block;font-size:clamp(27px,5vw,40px);line-height:1.1;letter-spacing:-1.5px;margin:10px 0;font-weight:750}
+.agro-product-preview p{margin:8px 0 12px;color:#d8e7d9;font-size:15px}
+.agro-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 22px;padding:14px 0;border-block:1px solid #ffffff30}
+.agro-stats>div{display:grid;grid-template-columns:22px minmax(0,1fr);align-items:center;gap:3px 9px}
+.agro-stats>div+div{border-left:1px solid #ffffff30;padding-left:12px}
+.agro-stats svg{width:22px;height:22px;color:#d9edb7;grid-row:span 2}
+.agro-stats b{font-size:24px;line-height:1.1}
+.agro-stats small{font-size:12px;line-height:1.3;color:#e0ebdc}
+.agro-visit{display:inline-flex;align-items:center;gap:9px;background:#daedb9;color:#123d2d;border-radius:10px;font-weight:650;padding:10px 17px;min-height:48px}
+.agro-visit svg{width:22px;height:22px}
+.dialog--ifood-drone .dialog-art{background:#f8f3f2!important;padding:clamp(12px,3vw,24px)}
+.ifood-product-preview{width:100%;max-width:600px;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px #39131b16;background:#fff}
+.ifood-product-preview svg{display:block;width:100%;height:auto;aspect-ratio:420/373;overflow:hidden}
+@media(max-width:599px){.dialog--agrofield .dialog-art,.dialog--ifood-drone .dialog-art{padding:16px}.agro-product-preview{padding:20px}.ifood-product-preview{max-width:360px}}
