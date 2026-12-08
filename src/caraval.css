@@ -256,3 +256,24 @@ body:has(.project-dialog[open]){overflow:hidden}
 .ifood-product-preview{width:100%;max-width:600px;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px #39131b16;background:#fff}
 .ifood-product-preview svg{display:block;width:100%;height:auto;aspect-ratio:420/373;overflow:hidden}
 @media(max-width:599px){.dialog--agrofield .dialog-art,.dialog--ifood-drone .dialog-art{padding:16px}.agro-product-preview{padding:20px}.ifood-product-preview{max-width:360px}}
+
+/* V7 — native, resolution-independent iFood product preview. */
+.dialog--ifood-drone .dialog-art{background:#f2e9e9!important;padding:clamp(12px,3vw,28px)}
+.ifood-native{font:14px/1.4 system-ui,sans-serif;color:#242124;text-align:left;background:#faf6f6;border:1px solid #e2d4d6;border-radius:16px;max-width:520px;overflow:hidden}
+.ifood-preview-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;background:#c8102e;color:white;font-size:11px}
+.ifood-preview-bar strong{font-size:15px;font-weight:800}
+.ifood-preview-bar span:last-child{border:1px solid #ffffff80;border-radius:20px;padding:3px 6px}
+.ifood-preview-body{padding:14px}
+.ifood-preview-heading{display:block;font-size:clamp(19px,4vw,25px);font-weight:750;letter-spacing:-.6px;margin-bottom:10px}
+.ifood-preview-panel{background:#fff;border:1px solid #eee5e5;border-radius:12px;padding:12px}
+.ifood-preview-meta{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:10px;color:#625b5b}
+.ifood-preview-eta{font-weight:700;color:#b40d29;font-size:12px;margin-top:9px}
+.ifood-preview-status{display:block;font-weight:750;font-size:clamp(18px,3.8vw,24px);letter-spacing:-.5px}
+.ifood-preview-panel p{margin:5px 0 12px;font-size:12px;color:#453e3e;line-height:1.4}
+.ifood-product-preview .ifood-preview-map{display:block;width:100%;height:auto;aspect-ratio:320/126;border-radius:10px;margin-bottom:6px}
+.ifood-preview-step{display:flex;align-items:center;gap:10px;margin-top:8px;padding:8px 10px;border-radius:8px;background:white;font-size:12px}
+.ifood-preview-step>span{width:24px;height:24px;border-radius:50%;background:#f0eded;display:grid;place-items:center;flex:none}
+.ifood-preview-step small{display:block;font-size:10px;color:#625b5b}
+.ifood-preview-step.current{background:#fbe9ec;color:#9d0d24}
+.ifood-preview-step.current>span{background:#c8102e;color:white}
+@media(max-width:599px){.ifood-native{max-width:360px}.ifood-preview-body{padding:12px}.ifood-preview-bar{padding:10px}.ifood-preview-panel{padding:10px}}
