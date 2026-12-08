@@ -211,3 +211,28 @@ body:has(.project-dialog[open]){overflow:hidden}
 .contact .contact-inner h2{margin-bottom:12px}
 .contact .contact-inner .contact-invitation{margin-bottom:24px}
 }
+
+/* V5: art direction by project, with the updated source assets. */
+.dialog--once-upon-a-bitcoin .dialog-art{background:#f7f4ee!important;padding:0;align-content:center}
+.dialog--once-upon-a-bitcoin .dialog-art .asset{width:100%;max-width:none}
+.dialog--once-upon-a-bitcoin .dialog-art .asset img{width:100%;height:auto;max-height:none;object-fit:contain!important}
+.dialog--aquawatch .dialog-art{background:#081b2b!important;padding:clamp(24px,4vw,48px) 16px}
+.dialog--aquawatch .dialog-art .asset img{max-height:none}
+.dialog--agrofield .dialog-art{background:#123b2c!important;padding:24px}
+.dialog--agrofield .dialog-art .asset{max-width:520px;border-radius:14px;box-shadow:0 10px 30px #0003}
+.dialog--agrofield .dialog-art .asset img{max-height:none}
+.dialog--satra-wallet .dialog-gallery{background:linear-gradient(135deg,#dce9f5,#a8bfd6)!important;gap:10px;padding:24px 16px}
+.dialog--satra-wallet .dialog-gallery .asset{border-radius:12px;border:2px solid #243d55;overflow:hidden;background:#eff5fa}
+.dialog--satra-wallet .dialog-gallery .asset:nth-child(2){transform:translateY(-6px)}
+.dialog--ifood-drone .dialog-art{background:#ad172b!important;padding:12px}
+.dialog--ifood-drone .dialog-art .asset img{max-height:none}
+.dialog--acotar-atlas .dialog-art{background:#101d2a!important;padding:0}
+.dialog--acotar-atlas .dialog-art .asset img{max-height:none}
+@media(max-width:599px){
+.dialog--once-upon-a-bitcoin .dialog-art .asset img{max-height:32dvh}
+.dialog--aquawatch .dialog-art{padding:24px 12px}
+.dialog--agrofield .dialog-art{padding:20px 16px}
+.dialog--agrofield .dialog-art .asset img{max-height:30dvh}
+.dialog--satra-wallet .dialog-gallery .asset img{max-height:30dvh}
+.dialog--ifood-drone .dialog-art .asset img,.dialog--acotar-atlas .dialog-art .asset img{max-height:30dvh}
+}
