@@ -1,4 +1,4 @@
-import {useRef,useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import type {CSSProperties} from 'react';
 import {Asset} from './components';
 import type {Copy,Locale} from './locales';
@@ -32,12 +32,13 @@ export function ProjectList({t,locale}:{t:Copy;locale:Locale}){
   return {config:c,name:p?.name??'The ACOTAR Atlas',image:p?.image??null,url:p?.url??'https://acotar-atlas.vercel.app/',description:p?t.descriptions[index]:l.acotar,category:categories[i]};
  });
  const selected=active===null?null:items[active];
- return <><div className="project-list bento-grid">{items.map((p,i)=><article key={p.config.id} className={'bento-item '+('wide' in p.config?'bento-wide':'')} style={{'--project-color':p.config.color,'--project-ink':p.config.ink} as CSSProperties}>
- <button className="bento-trigger" type="button" aria-haspopup="dialog" aria-label={p.name+' — '+l.details} onClick={e=>{trigger.current=e.currentTarget;setActive(i);dialog.current?.showModal();}}>
+ useEffect(()=>{if(active!==null&&!dialog.current?.open){dialog.current?.showModal();dialog.current?.querySelector<HTMLButtonElement>('.dialog-close')?.focus();}},[active]);
+ return <><div className="project-list bento-grid">{items.map((p,i)=><article key={p.config.id} className={'bento-item bento--'+p.config.id+' '+('wide' in p.config?'bento-wide':'')} style={{'--project-color':p.config.color,'--project-ink':p.config.ink} as CSSProperties}>
+ <button className="bento-trigger" type="button" aria-haspopup="dialog" aria-label={p.name+' — '+l.details} onClick={e=>{trigger.current=e.currentTarget;setActive(i);}}>
  {p.image?<div className="bento-art"><Asset src={p.image} alt="" fallback={t.missingCover}/></div>:<div className="bento-art atlas-placeholder" aria-hidden="true"><span>✦</span><span>THE ACOTAR ATLAS</span></div>}
  <div className="bento-copy"><span className="bento-category">{p.category}</span><h3>{p.name}</h3>{i===0&&<span className="bento-award">{t.featured}</span>}<span className="bento-action">{l.details} <span aria-hidden="true">＋</span></span></div>
  </button></article>)}<div className="bento-soon"><span aria-hidden="true">✧</span><span>{l.soon}</span></div></div>
  <dialog ref={dialog} className="project-dialog" aria-labelledby="project-dialog-title" onClose={()=>{setActive(null);trigger.current?.focus();}} onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close();}}>
- {selected&&<div className="project-dialog-inner"><button className="dialog-close" type="button" aria-label={t.close} onClick={()=>dialog.current?.close()}>×</button><p className="dialog-category">{selected.category}</p><h2 id="project-dialog-title">{selected.name}</h2><p>{selected.description}</p><div className="dialog-resources">{(selected.config.resources as readonly Resource[]).map(r=>{const url=r.url??(r.kind==='demo'||r.kind==='case'?selected.url:undefined);return url?<a key={r.kind} href={url} target="_blank" rel="noopener noreferrer">{l[r.kind]} <span aria-hidden="true">↗</span><span className="sr-only"> — {t.newTab}</span></a>:<div key={r.kind} className="resource-unavailable">{l[r.kind]} <small>{l.soon}</small></div>;})}</div></div>}
+ {selected&&<div className="project-dialog-inner"><button className="dialog-close" type="button" aria-label={t.close} onClick={()=>dialog.current?.close()}>×</button><div className="dialog-art" style={{background:selected.config.color}}>{selected.image?<Asset src={selected.image} alt="" fallback={t.missingCover}/>:<span aria-hidden="true">✦</span>}</div><div className="dialog-content"><p className="dialog-category">{selected.category}</p><h2 id="project-dialog-title">{selected.name}</h2><p>{selected.description}</p><div className="dialog-resources">{(selected.config.resources as readonly Resource[]).map(r=>{const url=r.url??(r.kind==='demo'||r.kind==='case'?selected.url:undefined);return url?<a key={r.kind} href={url} target="_blank" rel="noopener noreferrer">{l[r.kind]} <span aria-hidden="true">↗</span><span className="sr-only"> — {t.newTab}</span></a>:<div key={r.kind} className="resource-unavailable">{l[r.kind]} <small>{l.soon}</small></div>;})}</div></div></div>}
  </dialog></>;
 }
