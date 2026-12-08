@@ -347,3 +347,16 @@ body:has(.project-dialog[open]){overflow:hidden}
 .atlas-cover-final{position:relative;overflow:hidden;background:#101d2a;isolation:isolate}.atlas-cover-final .asset{position:absolute;inset:0;width:100%;height:100%}.atlas-cover-final .asset img{width:100%;height:100%;object-fit:cover;object-position:center}.atlas-cover-final::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#081421ed 0%,#0814219c 38%,transparent 80%);pointer-events:none}.atlas-cover-title{position:absolute;z-index:1;left:7%;top:50%;transform:translateY(-50%);width:55%;color:#f3e5c4;display:grid;gap:9px;text-align:left}.atlas-cover-title small{font:600 clamp(8px,1vw,12px)/1.4 system-ui,sans-serif;letter-spacing:.14em}.atlas-cover-title strong{font:600 clamp(24px,4vw,48px)/1.05 var(--serif)}.atlas-cover-title span{font-size:clamp(10px,1.4vw,16px)}.about .trajectory-label{font-family:inherit;font-size:.75rem;font-weight:500;letter-spacing:.12em;color:#e6c580;margin:0 0 12px}.about .competencies{gap:20px 16px}@media(min-width:850px){.about .competencies{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:599px){.about .competencies{gap:16px 10px}.skill-medallion{width:56px;height:56px}.about .competencies li{font-size:.88rem}}
 
 .atlas-cover-final::after{content:none}.atlas-cover-final .asset img{object-fit:cover;object-position:center}
+
+/* V16 — recognition, returned to the original restrained gold cards. */
+.about .about-awards{gap:16px;align-items:stretch}
+.about .about-award{display:grid;grid-template-rows:auto auto 1fr;align-content:start;justify-content:stretch;align-items:start;text-align:left;gap:12px;padding:clamp(22px,4vw,38px);min-height:0;border-radius:14px;border:1px solid #c5a15e;background:linear-gradient(125deg,#f3e3b8 0%,#fff9ea 45%,#e9cf91 100%);box-shadow:0 10px 26px #10081722;color:#352516}
+.about .about-award::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#d4b363,#f7e7b8,#a7752c)}
+.about .about-award .award-placement{font:600 clamp(2.4rem,5vw,3.6rem)/1.1 var(--serif);letter-spacing:-.025em;margin:0 0 8px;color:#352516}
+.about .about-award h4{font-size:clamp(1.05rem,2vw,1.4rem);line-height:1.4;margin:0;color:#352516;max-width:32ch;text-wrap:pretty}
+.about .about-award .award-detail{font-size:1rem;line-height:1.5;margin:0;color:#59452e}
+.about .about-award::after{animation:recognition-glint 1.1s ease-out both;animation-timeline:view();animation-range:entry 10% cover 55%;background:linear-gradient(115deg,transparent 40%,#fff8 50%,transparent 60%);pointer-events:none}
+@keyframes recognition-glint{from{transform:translateX(-120%)}to{transform:translateX(120%)}}
+@supports not (animation-timeline:view()){.about .about-award::after{animation:none;display:none}}
+@media(prefers-reduced-motion:reduce){.about .about-award::after{animation:none!important;display:none}}
+@media(max-width:599px){.about .about-award{padding:24px;gap:10px}.about .about-award .award-placement{margin-bottom:4px}}
