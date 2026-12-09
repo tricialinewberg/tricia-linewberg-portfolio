@@ -12,8 +12,8 @@ export default function App({locale}:{locale:Locale}) {
   <div className="hero-inner">
    <div className="hero-copy">
     <p className="welcome">{t.welcome}</p>
-    <h1 id="hero-title"><span className="intro">{t.intro}</span>{' '}<span className="designer-name">Trícia Linewberg.</span></h1>
-    <p className="hero-role">{locale==='es'?'Diseñadora de producto y UX/UI':'Product & UX/UI Designer'}</p><p className="hero-subtitle">{t.subtitle}</p>
+    <h1 id="hero-title"><span className="designer-name">{locale==="pt-br"?"Product Designer do discovery à implementação.":locale==="es"?"Diseñadora de producto, del discovery a la implementación.":"Product Designer from discovery to implementation."}</span></h1>
+    <p className="hero-role">Trícia Linewberg · {locale==='es'?'Diseñadora de producto y UX/UI':'Product & UX/UI Designer'}</p><p className="hero-subtitle">{locale==="pt-br"?"Pesquisa, estratégia, interfaces e design systems para produtos e experiências digitais.":locale==="es"?"Investigación, estrategia, interfaces y sistemas de diseño para productos y experiencias digitales.":"Research, strategy, interfaces and design systems for digital products and experiences."}</p>
     <a className="ticket" href="#projects" aria-label={t.ticket}><span className="ticket-label">ADMIT ONE</span></a>
    </div>
    <figure className="portrait"><Asset src="/images/%232a1a30%20(8).png" alt={t.portrait} fallback={t.missingPortrait} priority/></figure>
