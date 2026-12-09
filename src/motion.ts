@@ -28,6 +28,25 @@ export function useTheatricalMotion() {
     wand.src=new URL('./wand.svg',import.meta.url).href;
     wand.alt='';wand.draggable=false;cursor.append(wand);layer.append(cursor);
     document.body.append(layer);
+    // A manual popover belongs to the browser top layer, above the modal.
+    // It remains non-interactive and does not steal focus.
+    layer.setAttribute('popover','manual');
+    const syncLayer=()=>{
+     const modal=document.querySelector<HTMLDialogElement>('.project-dialog[open]');
+     if(modal){
+      if(layer.parentElement!==modal){
+       if(layer.matches(':popover-open'))layer.hidePopover();
+       modal.append(layer);
+      }
+      if(!layer.matches(':popover-open'))layer.showPopover();
+     }else{
+      if(layer.matches(':popover-open'))layer.hidePopover();
+      if(layer.parentElement!==document.body)document.body.append(layer);
+     }
+    };
+    const observer=new MutationObserver(syncLayer);
+    observer.observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
+    syncLayer();
     const animations=new Map<HTMLElement,Animation>();
     let next=0,lastTime=0,lastX=-100,lastY=-100,frame=0;
     let x=0,y=0,active:HTMLElement|null=null,previous:HTMLElement|null=null;
@@ -77,6 +96,7 @@ export function useTheatricalMotion() {
     };
     const move=(event:PointerEvent)=>{
      if(event.pointerType!=='mouse')return;
+     syncLayer();
      const target=event.target instanceof Element?event.target:null;
      if(document.hidden||event.buttons||target?.closest('input, textarea, [contenteditable="true"]')){hide();return;}
      x=event.clientX;y=event.clientY;enabled=true;
@@ -102,7 +122,7 @@ export function useTheatricalMotion() {
      document.removeEventListener('keydown',key);document.removeEventListener('pointerout',leave);
      document.removeEventListener('visibilitychange',hide);window.removeEventListener('blur',hide);
      window.removeEventListener('scroll',scroll);
-     hide();layer.remove();
+     observer.disconnect();hide();if(layer.matches(':popover-open'))layer.hidePopover();layer.remove();
     });
    }
    dispose=()=>cleanups.forEach(fn=>fn());
