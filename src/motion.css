@@ -127,3 +127,13 @@
  .touch-lit,.touch-lit *,.touch-lit::after { animation: none !important; transition: none !important; }
  .competencies li.touch-lit::after { opacity: 0; }
 }
+
+/* Modal dialogs occupy the browser top layer, above the decorative wand overlay.
+   Keep a real, visible cursor throughout the modal and its backdrop. */
+@media (hover:hover) and (pointer:fine) {
+ body:has(.project-dialog[open]), body.wand-ready:has(.project-dialog[open]) { cursor: auto; }
+ body:has(.project-dialog[open]) .wand-dust { visibility: hidden; }
+ .project-dialog[open], .project-dialog[open]::backdrop, .project-dialog[open] * { cursor: auto; }
+ .project-dialog[open] :is(a,button,[role="button"]), .project-dialog[open] :is(a,button,[role="button"]) * { cursor: pointer !important; }
+ .project-dialog[open] :is(input,textarea,[contenteditable="true"]) { cursor: text; }
+}
