@@ -128,12 +128,18 @@
  .competencies li.touch-lit::after { opacity: 0; }
 }
 
-/* Modal dialogs occupy the browser top layer, above the decorative wand overlay.
-   Keep a real, visible cursor throughout the modal and its backdrop. */
+/* Native modal top layer: use the same wand as a browser-rendered cursor.
+   Unlike the decorative DOM overlay, this cursor stays above the dialog. */
 @media (hover:hover) and (pointer:fine) {
- body:has(.project-dialog[open]), body.wand-ready:has(.project-dialog[open]) { cursor: auto; }
+ body:has(.project-dialog[open]), body.wand-ready:has(.project-dialog[open]) { cursor: url('./wand.svg') 9 9, auto; }
  body:has(.project-dialog[open]) .wand-dust { visibility: hidden; }
- .project-dialog[open], .project-dialog[open]::backdrop, .project-dialog[open] * { cursor: auto; }
+ .project-dialog[open], .project-dialog[open]::backdrop, .project-dialog[open] * { cursor: url('./wand.svg') 9 9, auto; }
+ .project-dialog[open] :is(a,button,[role="button"]), .project-dialog[open] :is(a,button,[role="button"]) * { cursor: url('./wand.svg') 9 9, pointer !important; }
+ .project-dialog[open] :is(input,textarea,[contenteditable="true"]) { cursor: text; }
+ .project-dialog[open] :is(.dialog-close,.dialog-resources a):hover { box-shadow: 0 0 0 2px #d1a94c80, 0 0 12px #d1a94c55; }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:reduce) {
+ body:has(.project-dialog[open]), .project-dialog[open], .project-dialog[open]::backdrop, .project-dialog[open] * { cursor: auto; }
  .project-dialog[open] :is(a,button,[role="button"]), .project-dialog[open] :is(a,button,[role="button"]) * { cursor: pointer !important; }
  .project-dialog[open] :is(input,textarea,[contenteditable="true"]) { cursor: text; }
 }
