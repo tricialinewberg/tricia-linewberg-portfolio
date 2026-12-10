@@ -21,7 +21,7 @@ export default function App({locale}:{locale:Locale}) {
  <div className="credibility"><div className="marquee-window"><div className="marquee-track">{[0,1].map(copy=><ul key={copy} aria-hidden={copy===1?true:undefined}>{[t.skills[1],t.skills[0],t.skills[6],'React · TypeScript · JavaScript · CSS',t.experience,t.featured,t.skills[3]].map(item=><li key={item}>{item}<span className="marquee-magic" aria-hidden="true">✦</span></li>)}</ul>)}</div></div></div>
  </section>
  <section className="works" id="projects" aria-labelledby="works-title">
-  <div className="works-inner"><div className="section-heading works-editorial"><p className="works-kicker">{locale==='pt-br'?'Portfólio selecionado':locale==='es'?'Portafolio seleccionado':'Selected work'}</p><h2 id="works-title">{t.works}</h2><p className="works-disciplines">{locale==='pt-br'?'Design · Estratégia · Tecnologia':locale==='es'?'Diseño · Estrategia · Tecnología':'Design · Strategy · Technology'}</p></div>
+  <div className="works-inner"><div className="section-heading works-editorial"><h2 id="works-title">{t.works}</h2><p className="works-disciplines">{locale==='pt-br'?'Design · Estratégia · Tecnologia':locale==='es'?'Diseño · Estrategia · Tecnología':'Design · Strategy · Technology'}</p></div>
   <ProjectList t={t} locale={locale}/></div>
  </section>
  <section className="about" id="about" aria-labelledby="about-title">
