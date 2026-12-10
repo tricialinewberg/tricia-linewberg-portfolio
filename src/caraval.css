@@ -467,3 +467,11 @@ body:has(.project-dialog[open]){overflow:hidden}
 /* Align the projects anchor with the beginning of its own background on mobile.
    Cancel the global 2rem scroll padding only for this destination. */
 @media(max-width:849px){#projects{scroll-margin-top:-2rem}}
+
+/* Desktop: anchor celestial rings to the portrait itself, not the viewport. */
+@media(min-width:850px){
+.hero .hero-orbit{display:none}
+.hero .portrait::before{content:"";position:absolute;left:50%;top:50%;width:132%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);border:1px solid #e6bf7440;outline:1px dashed #e6bf7426;outline-offset:18px;pointer-events:none;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 17%,#000 88%,transparent)}
+.hero .hero-copy{z-index:2}
+#projects{scroll-margin-top:-2rem}
+}
