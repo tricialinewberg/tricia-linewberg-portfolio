@@ -12,7 +12,7 @@ export function setupReveals(): () => void {
    observer.unobserve(element);
   }
  }, {threshold: .12});
- document.querySelectorAll<HTMLElement>('.project, .competencies, .about-award').forEach(element => {
+ document.querySelectorAll<HTMLElement>('.project, .works-editorial, .bento-item, .competencies, .about-award').forEach(element => {
   if (!element.dataset.revealed) observer.observe(element);
  });
  return () => observer.disconnect();
