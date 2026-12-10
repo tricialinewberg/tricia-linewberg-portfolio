@@ -1,0 +1,52 @@
+name: Capture Bitcoin Credit interfaces
+on:
+  push:
+    branches: [feature/bitcoin-credit]
+    paths: ['.github/workflows/capture-bitcoin-credit.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          node --input-type=module <<'JS'
+          import {chromium} from '@playwright/test';
+          import {writeFile} from 'node:fs/promises';
+          const browser=await chromium.launch();
+          try {
+            const page=await browser.newPage({viewport:{width:1200,height:900},deviceScaleFactor:2,reducedMotion:'reduce'});
+            await page.goto('https://bitcoin-credit.vercel.app/',{waitUntil:'domcontentloaded'});
+            await page.locator('.home-hero').waitFor();
+            await page.evaluate(()=>document.fonts.ready);
+            await page.locator('.home-hero').screenshot({path:'/tmp/credit-home.png'});
+            await page.getByRole('main').getByRole('button',{name:'Simular crédito',exact:true}).click();
+            await page.locator('.sim-page').waitFor();
+            await page.locator('.sim-page').screenshot({path:'/tmp/credit-interface.png'});
+          } finally {await browser.close();}
+          JS
+          python -m pip install Pillow
+          python - <<'PY'
+          from PIL import Image
+          import os
+          for src,dst in [('/tmp/credit-home.png','public/images/bitcoin-credit-cover.webp'),('/tmp/credit-interface.png','public/images/bitcoin-credit-interface.webp')]:
+              if 'cover' in dst and os.path.exists(dst): continue
+              im=Image.open(src).convert('RGB')
+              im.thumbnail((1800,1400))
+              im.save(dst,'WEBP',quality=92)
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/images/bitcoin-credit-*.webp
+          git diff --cached --quiet && exit 0
+          git commit -m "Add real Bitcoin Credit interface captures for portfolio preview"
+          git push origin HEAD:refs/heads/feature/bitcoin-credit
