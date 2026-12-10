@@ -524,3 +524,30 @@ body:has(.project-dialog[open]){overflow:hidden}
 .dialog--agrofield .agro-product-preview p{font-size:13px;margin:5px 0}
 .dialog--agrofield .agro-visit{min-height:36px;padding:7px 12px;font-size:13px}
 }
+
+/* Preserve the entire Sena brand artwork; match its native widescreen ratio
+   across the paired cover row instead of cropping the logo. */
+.bento--sena-pinheiro .bento-art,.bento--bitcoin-credit .bento-art{aspect-ratio:16/9}
+.bento--sena-pinheiro .bento-art img{object-fit:contain;object-position:center}
+.bento--bitcoin-credit .bento-art{background:#e7d9d5}
+.bento--bitcoin-credit .bento-art img{object-fit:cover;object-position:center}
+.dialog--sena-pinheiro .dialog-art{padding:0;background:#253345!important}
+.dialog--sena-pinheiro .dialog-art .asset{width:100%;max-width:none;display:block}
+.dialog--sena-pinheiro .dialog-art .asset img{width:100%;height:auto;max-height:none;display:block}
+@media(min-width:850px){.dialog--sena-pinheiro .dialog-art .asset img{max-height:55dvh}}
+/* Compact landscape tracking composition: no empty pale side gutters. */
+.dialog--ifood-drone .dialog-art{background:linear-gradient(135deg,#8f1025,#c8102e)!important;padding:16px}
+.dialog--ifood-drone .ifood-native{width:100%;max-width:560px;box-shadow:0 8px 24px #53051940}
+@media(max-width:849px){
+.dialog--ifood-drone .dialog-art{padding:12px}
+.dialog--ifood-drone .ifood-native{max-width:100%;border-radius:12px}
+.dialog--ifood-drone .ifood-preview-body{padding:9px}
+.dialog--ifood-drone .ifood-preview-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:4px 9px;align-items:center;padding:9px}
+.dialog--ifood-drone .ifood-preview-panel>.ifood-preview-meta:first-child{grid-column:1/-1}
+.dialog--ifood-drone .ifood-preview-eta,.dialog--ifood-drone .ifood-preview-status,.dialog--ifood-drone .ifood-preview-panel p{grid-column:1;margin:0}
+.dialog--ifood-drone .ifood-preview-map{grid-column:2;grid-row:2/5;height:auto;margin:0;aspect-ratio:320/126}
+.dialog--ifood-drone .ifood-preview-panel>.ifood-preview-meta:last-child{grid-column:1/-1}
+.dialog--ifood-drone .ifood-preview-status{font-size:14px;line-height:1.2}
+.dialog--ifood-drone .ifood-preview-panel p{font-size:11px;line-height:1.35}
+.dialog--ifood-drone .ifood-preview-meta{font-size:10px}
+}
