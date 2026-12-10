@@ -443,10 +443,9 @@ body:has(.project-dialog[open]){overflow:hidden}
 /* Editorial gallery — original grid and modal remain untouched. */
 .works{position:relative;isolation:isolate;background-color:#f6f1e7;background-image:radial-gradient(ellipse at 100% 0%,#e7c88c30,transparent 38%),radial-gradient(ellipse at 0% 58%,#e4c69218,transparent 40%),linear-gradient(112deg,#faf6ed,#f6f0e4 55%,#f2e8d4);padding-block:clamp(48px,6vw,88px) clamp(56px,7vw,96px)}
 .works::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:.24;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.15' filter='url(%23n)'/%3E%3C/svg%3E")}
-.works .works-editorial{position:relative;margin-bottom:clamp(28px,4vw,52px);padding:clamp(8px,2vw,24px) 12px 0}
+.works .works-editorial{position:relative;margin-bottom:clamp(32px,4.5vw,56px);padding:clamp(8px,2vw,24px) 12px 0}
 .works .works-editorial::after{content:none;display:none}
-.works .works-editorial .works-kicker{font-size:.72rem;letter-spacing:.19em;text-transform:uppercase;color:#79552c;font-weight:650;line-height:1.5;margin:0 auto 12px}
-.works .works-editorial h2{font-size:clamp(3rem,7vw,6.2rem);line-height:1.02;margin:0 0 16px;color:#28192f;font-weight:600}
+.works .works-editorial h2{font-size:clamp(3.5rem,8vw,7rem);line-height:1.02;margin:0 0 16px;color:#28192f;font-weight:600}
 .works .works-editorial .works-disciplines{font-size:clamp(.77rem,1.35vw,.96rem);line-height:1.6;letter-spacing:.085em;color:#625064;margin:0 auto;font-weight:500}
 .works .works-editorial::before{content:"";position:absolute;inset:0 -6px auto;height:90px;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,#d7ad6320,transparent 68%);z-index:-1}
 @media(hover:hover) and (pointer:fine){.works .bento-item{transition:box-shadow .22s ease}.works .bento-item:hover{box-shadow:0 0 0 1px #c39b60,0 8px 24px #79552c20}.works .bento-trigger:hover{box-shadow:inset 0 0 0 1px #f1d18e}}
