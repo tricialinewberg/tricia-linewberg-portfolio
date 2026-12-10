@@ -27,17 +27,19 @@ jobs:
             await page.goto('https://bitcoin-credit.vercel.app/',{waitUntil:'domcontentloaded'});
             await page.locator('.home-hero').waitFor();
             await page.evaluate(()=>document.fonts.ready);
-            await page.locator('.home-hero').screenshot({path:'/tmp/credit-home.png'});
+            
             await page.getByRole('main').getByRole('button',{name:'Simular crédito',exact:true}).click();
             await page.locator('.sim-page').waitFor();
-            await page.locator('.sim-page').screenshot({path:'/tmp/credit-interface.png'});
+            await page.locator('.sim-summary').waitFor();
+            await page.evaluate(()=>document.fonts.ready);
+            await page.locator('.sim-summary').screenshot({path:'/tmp/credit-interface.png'});
           } finally {await browser.close();}
           JS
           python -m pip install Pillow
           python - <<'PY'
           from PIL import Image
           import os
-          for src,dst in [('/tmp/credit-home.png','public/images/bitcoin-credit-cover.webp'),('/tmp/credit-interface.png','public/images/bitcoin-credit-interface.webp')]:
+          for src,dst in [('/tmp/credit-interface.png','public/images/bitcoin-credit-interface.webp')]:
               if 'cover' in dst and os.path.exists(dst): continue
               im=Image.open(src).convert('RGB')
               im.thumbnail((1800,1400))
