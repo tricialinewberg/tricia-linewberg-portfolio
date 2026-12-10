@@ -475,3 +475,79 @@ body:has(.project-dialog[open]){overflow:hidden}
 .hero .hero-copy{z-index:2}
 #projects{scroll-margin-top:-2rem}
 }
+
+/* Editorial project detail: preserve the original art, dialog layout and reveal. */
+.project-dialog{background:#f6f1e7;border-color:#b99559}
+.dialog-content{background:radial-gradient(ellipse at 100% 100%,#e9d3a36b,transparent 75%),linear-gradient(115deg,#faf6ed,#f6f0e4 58%,#f2e6cb);padding:clamp(24px,3.4vw,40px)}
+.dialog-content .dialog-category{color:#78532d;padding-right:0;line-height:1.5}
+.project-dialog .dialog-content h2{margin:10px 0 16px;line-height:1.08}
+.dialog-content .dialog-description{color:#49394e;line-height:1.65}
+.dialog-resources{gap:10px;margin-top:24px}
+.dialog-resources a,.dialog-resources .resource-unavailable{position:relative;min-height:50px;border-radius:999px;padding:12px 17px;border:1px solid #ae8b52;gap:10px;line-height:1.35;box-shadow:none}
+.dialog-resources a{color:#28192f;background:#fffaf148;text-decoration:none;transition:background .2s,border-color .2s,box-shadow .2s,transform .16s;overflow:hidden}
+.dialog-resources a:first-child{color:#fff6e8;background:linear-gradient(115deg,#28192f,#40273f);border-color:#b99559;box-shadow:0 4px 12px #28192f18}
+.dialog-resources .resource-label{display:flex;align-items:center;gap:12px;min-width:0}
+.dialog-resources .resource-icon{display:grid;place-items:center;color:#815b2e;flex:0 0 24px;width:24px;height:24px}
+.dialog-resources a:first-child .resource-icon,.dialog-resources a:first-child .resource-arrow{color:#e9c88a}
+.dialog-resources .resource-arrow{flex:none;color:#815b2e}
+.dialog-resources a:hover{text-decoration:none}
+@media(hover:hover) and (pointer:fine){.dialog-resources a:hover{background:#fff9eb;border-color:#8d6935;box-shadow:0 4px 16px #b18a492b;transform:translateY(-1px)}.dialog-resources a:first-child:hover{background:linear-gradient(115deg,#33203a,#513749);box-shadow:0 4px 20px #b18a4945}.dialog-resources a:hover .resource-arrow{transform:translate(1px,-1px)}}
+.dialog-resources a:active{transform:scale(.985)}
+.dialog-resources a:focus-visible,.dialog-close:focus-visible{outline:2px solid #765029;outline-offset:3px}
+.dialog-resources .resource-unavailable{background:#e9e3d8;color:#625b60;border-color:#bfb4a3;box-shadow:none}
+.dialog-close{background:#faf5eb;border-color:#b99559;box-shadow:0 2px 10px #21132618;transition:background .2s,box-shadow .2s}
+.dialog-close:hover{background:#f3e3bf}
+@media(max-width:599px){.dialog-content{padding:24px 20px 26px}.dialog-resources{margin-top:22px}.dialog-resources a,.dialog-resources .resource-unavailable{padding-inline:15px;min-height:50px}}
+@media(prefers-reduced-motion:reduce){.dialog-resources a,.dialog-close{transition:none!important;transform:none!important}}
+
+/* Final consistency pass: equal cover fill and compact mobile product previews. */
+.bento--sena-pinheiro .bento-art img{object-fit:cover;object-position:center}
+.dialog--agrofield .dialog-art{background:linear-gradient(135deg,#0e3024,#315d41)!important;padding:20px}
+.dialog--agrofield .agro-product-preview{max-width:520px;box-shadow:0 0 0 1px #ffffff20,0 8px 22px #071b1940}
+@media(max-width:849px){
+.dialog--ifood-drone .dialog-art{padding:14px;min-height:0}
+.dialog--ifood-drone .ifood-native{max-width:min(100%,240px);font-size:11px}
+.dialog--ifood-drone .ifood-preview-bar{padding:6px;font-size:9px}
+.dialog--ifood-drone .ifood-preview-bar strong{font-size:12px}
+.dialog--ifood-drone .ifood-preview-body{padding:8px}
+.dialog--ifood-drone .ifood-preview-heading{font-size:16px;margin-bottom:5px}
+.dialog--ifood-drone .ifood-preview-panel{padding:7px}
+.dialog--ifood-drone .ifood-preview-status{font-size:15px}
+.dialog--ifood-drone .ifood-preview-panel p{font-size:10px;margin:4px 0 6px}
+.dialog--ifood-drone .ifood-preview-meta{font-size:8px}
+.dialog--ifood-drone .ifood-preview-eta{margin-top:4px;font-size:10px}
+.dialog--ifood-drone .ifood-preview-step{display:none}
+.dialog--agrofield .dialog-art{padding:16px}
+.dialog--agrofield .agro-product-preview{max-width:340px;padding:16px;border-radius:18px}
+.dialog--agrofield .agro-title{font-size:26px;margin:6px 0}
+.dialog--agrofield .agro-stats{margin:10px 0;padding:9px 0}
+.dialog--agrofield .agro-product-preview p{font-size:13px;margin:5px 0}
+.dialog--agrofield .agro-visit{min-height:36px;padding:7px 12px;font-size:13px}
+}
+
+/* Preserve the entire Sena brand artwork; match its native widescreen ratio
+   across the paired cover row instead of cropping the logo. */
+.bento--sena-pinheiro .bento-art,.bento--bitcoin-credit .bento-art{aspect-ratio:16/9}
+.bento--sena-pinheiro .bento-art img{object-fit:contain;object-position:center}
+.bento--bitcoin-credit .bento-art{background:#e7d9d5}
+.bento--bitcoin-credit .bento-art img{object-fit:cover;object-position:center}
+.dialog--sena-pinheiro .dialog-art{padding:0;background:#253345!important}
+.dialog--sena-pinheiro .dialog-art .asset{width:100%;max-width:none;display:block}
+.dialog--sena-pinheiro .dialog-art .asset img{width:100%;height:auto;max-height:none;display:block}
+@media(min-width:850px){.dialog--sena-pinheiro .dialog-art .asset img{max-height:55dvh}}
+/* Compact landscape tracking composition: no empty pale side gutters. */
+.dialog--ifood-drone .dialog-art{background:linear-gradient(135deg,#8f1025,#c8102e)!important;padding:16px}
+.dialog--ifood-drone .ifood-native{width:100%;max-width:560px;box-shadow:0 8px 24px #53051940}
+@media(max-width:849px){
+.dialog--ifood-drone .dialog-art{padding:12px}
+.dialog--ifood-drone .ifood-native{max-width:100%;border-radius:12px}
+.dialog--ifood-drone .ifood-preview-body{padding:9px}
+.dialog--ifood-drone .ifood-preview-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:4px 9px;align-items:center;padding:9px}
+.dialog--ifood-drone .ifood-preview-panel>.ifood-preview-meta:first-child{grid-column:1/-1}
+.dialog--ifood-drone .ifood-preview-eta,.dialog--ifood-drone .ifood-preview-status,.dialog--ifood-drone .ifood-preview-panel p{grid-column:1;margin:0}
+.dialog--ifood-drone .ifood-preview-map{grid-column:2;grid-row:2/5;height:auto;margin:0;aspect-ratio:320/126}
+.dialog--ifood-drone .ifood-preview-panel>.ifood-preview-meta:last-child{grid-column:1/-1}
+.dialog--ifood-drone .ifood-preview-status{font-size:14px;line-height:1.2}
+.dialog--ifood-drone .ifood-preview-panel p{font-size:11px;line-height:1.35}
+.dialog--ifood-drone .ifood-preview-meta{font-size:10px}
+}
