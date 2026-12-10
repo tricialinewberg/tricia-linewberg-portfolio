@@ -18,8 +18,8 @@ export default function App({locale}:{locale:Locale}) {
    </div>
    <figure className="portrait"><span className="portrait-crown" aria-hidden="true">✧</span><Asset src="/images/%232a1a30%20(8).png" alt={t.portrait} fallback={t.missingPortrait} priority/><span className="portrait-foot" aria-hidden="true">✦</span></figure>
   </div>
- </section>
  <div className="credibility"><div className="marquee-window"><div className="marquee-track">{[0,1].map(copy=><ul key={copy} aria-hidden={copy===1?true:undefined}>{[t.skills[1],t.skills[0],t.skills[6],'React · TypeScript · JavaScript · CSS',t.experience,t.featured,t.skills[3]].map(item=><li key={item}>{item}<span className="marquee-magic" aria-hidden="true">✦</span></li>)}</ul>)}</div></div></div>
+ </section>
  <section className="works" id="projects" aria-labelledby="works-title">
   <div className="works-inner"><div className="section-heading"><h2 id="works-title">{t.works}</h2><p>{t.worksIntro}</p></div>
   <ProjectList t={t} locale={locale}/></div>
