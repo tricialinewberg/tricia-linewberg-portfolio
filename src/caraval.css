@@ -429,3 +429,13 @@ body:has(.project-dialog[open]){overflow:hidden}
 
 /* Keep the approved mobile welcome treatment on desktop too. */
 .hero .welcome::before{content:none;display:none}
+
+/* Integrated marquee: the hero atmosphere continues behind moving credentials. */
+.hero{border-bottom:0}
+.hero .credibility{position:relative;z-index:1;background:transparent;border:0;box-shadow:none;color:#f5ede5;padding:12px 0 26px;gap:0}
+.hero .marquee-window{mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.hero .marquee-track li{font-weight:550;color:#f5ede5}
+.hero .marquee-magic{color:#e6c580}
+.hero-atmosphere::before{bottom:76px}
+@media(max-width:599px){.hero .credibility{padding-block:8px 24px}.hero-atmosphere::before{bottom:68px}}
+@media(prefers-reduced-motion:reduce){.hero .marquee-window{mask-image:none}.hero-atmosphere::before{bottom:15px}}
