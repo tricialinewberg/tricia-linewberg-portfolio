@@ -12,6 +12,5 @@
     "deploymentEnabled": {
       "audit/senior-code-quality": false
     }
-  },
-  "buildCommand": "npx playwright install chromium --only-shell && node scripts/capture-starfall.mjs && npm run build"
+  }
 }
