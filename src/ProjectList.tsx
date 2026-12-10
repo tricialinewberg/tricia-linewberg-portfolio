@@ -14,7 +14,7 @@ const config=[
  {id:'bitcoin-beauty-school',color:'#943d58',ink:'#fff',resources:[{kind:'case'},{kind:'design',url:'https://www.figma.com/design/8s38gKBjlSFw2vvFAToxmW/'},{kind:'github',url:'https://github.com/tricialinewberg/Bitcoin-Beauty-School'}]},
  {id:'acotar-atlas',color:'#101d2a',ink:'#f3e5c4',wide:true,resources:[{kind:'demo',url:'https://acotar-atlas.vercel.app/'},{kind:'design'}]},
  {id:'sena-pinheiro',color:'#253345',ink:'#fff',resources:[{kind:'demo'},{kind:'design'}]},
- {id:'bitcoin-credit',color:'#a90b29',ink:'#fff',resources:[{kind:'demo',url:'https://bitcoin-credit.vercel.app/'},{kind:'design',url:'https://www.figma.com/design/tXYzET64q77tmdSnBZsXOT'},{kind:'github',url:'https://github.com/tricialinewberg/bradesco-bitcoin-credit'}]}
+ {id:'bitcoin-credit',color:'#a90b29',ink:'#fff',resources:[{kind:'demo',url:'https://bitcoin-credit.vercel.app/'},{kind:'design',url:'https://www.figma.com/design/tXYzET64q77tmdSnBZsXOT'}]}
 ] as const satisfies readonly {id:string;color:string;ink:string;wide?:boolean;resources:readonly Resource[]}[];
 const labels={
  'pt-br':{demo:'Explorar experiência',case:'Ver case no Behance',design:'Design System no Figma',github:'Código no GitHub',storybook:'Storybook',soon:'Em breve',details:'Ver detalhes',acotar:'Atlas literário 3D interativo, com exploração e controle de spoilers. Projeto de fãs independente, não oficial e sem fins comerciais.'},
