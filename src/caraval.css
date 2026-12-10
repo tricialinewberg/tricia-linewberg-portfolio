@@ -368,4 +368,4 @@ body:has(.project-dialog[open]){overflow:hidden}
 .bento--bitcoin-credit .bento-art,.bento--sena-pinheiro .bento-art{aspect-ratio:4/3;background:#e7d9d5}
 .bento--bitcoin-credit .bento-art .asset,.bento--sena-pinheiro .bento-art .asset{position:absolute;inset:0;width:100%;height:100%;padding:0}
 .bento--bitcoin-credit .bento-art img{width:100%;height:100%;object-fit:contain;object-position:center;aspect-ratio:auto}
-.bento--sena-pinheiro .bento-art img{width:100%;height:100%;object-fit:cover;object-position:center;aspect-ratio:auto}
+.bento--sena-pinheiro .bento-art{background:#253345}.bento--sena-pinheiro .bento-art img{width:100%;height:100%;object-fit:contain;object-position:center;aspect-ratio:auto}
