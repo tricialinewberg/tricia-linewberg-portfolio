@@ -426,3 +426,6 @@ body:has(.project-dialog[open]){overflow:hidden}
 .hero .ticket{--ticket-notch:12px;mask-image:radial-gradient(circle at 0 50%,transparent calc(var(--ticket-notch) - .4px),#000 var(--ticket-notch)),radial-gradient(circle at 100% 50%,transparent calc(var(--ticket-notch) - .4px),#000 var(--ticket-notch));mask-composite:intersect;-webkit-mask-composite:source-in;overflow:hidden}
 .hero .ticket::before,.hero .ticket::after{display:none!important}
 .hero .ticket:focus-visible{background:linear-gradient(112deg,#d2a65b,#fff0c8 28%,#e4bb70 48%,#fff0c8 66%,#d2a65b);box-shadow:inset 0 0 0 3px #765029}
+
+/* Keep the approved mobile welcome treatment on desktop too. */
+.hero .welcome::before{content:none;display:none}
