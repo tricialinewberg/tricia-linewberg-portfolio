@@ -9,14 +9,14 @@ export default function App({locale}:{locale:Locale}) {
  const t=translations[locale];
  return <><a className="skip" href="#main">{t.skip}</a><Header locale={locale} t={t}/><main id="main">
  <section className="hero" aria-labelledby="hero-title">
-  <div className="hero-inner">
+  <div className="hero-atmosphere" aria-hidden="true"><span className="hero-orbit hero-orbit-one"/><span className="hero-orbit hero-orbit-two"/>{Array.from({length:12},(_,i)=><i key={i} className={"hero-star hero-star-"+i}>✦</i>)}</div><div className="hero-inner">
    <div className="hero-copy">
     <p className="welcome">{t.welcome}</p>
-    <h1 id="hero-title"><span className="designer-name">{locale==="pt-br"?"Product Designer do discovery à implementação.":locale==="es"?"Diseñadora de producto, del discovery a la implementación.":"Product Designer from discovery to implementation."}</span></h1>
+    <h1 id="hero-title"><span className="designer-name">{locale==="pt-br"?<>Product Designer do discovery à <em>implementação.</em></>:locale==="es"?<>Diseñadora de producto, del discovery a la <em>implementación.</em></>:<>Product Designer from discovery to <em>implementation.</em></>}</span></h1>
     <p className="hero-role">Trícia Linewberg · {locale==='es'?'Diseñadora de producto y UX/UI':'Product & UX/UI Designer'}</p><p className="hero-subtitle">{locale==="pt-br"?"Pesquisa, estratégia, interfaces e design systems para produtos e experiências digitais.":locale==="es"?"Investigación, estrategia, interfaces y sistemas de diseño para productos y experiencias digitales.":"Research, strategy, interfaces and design systems for digital products and experiences."}</p>
     <a className="ticket" href="#projects" aria-label={t.ticket}><span className="ticket-label">ADMIT ONE</span></a>
    </div>
-   <figure className="portrait"><Asset src="/images/%232a1a30%20(8).png" alt={t.portrait} fallback={t.missingPortrait} priority/></figure>
+   <figure className="portrait"><span className="portrait-crown" aria-hidden="true">✧</span><Asset src="/images/%232a1a30%20(8).png" alt={t.portrait} fallback={t.missingPortrait} priority/><span className="portrait-foot" aria-hidden="true">✦</span></figure>
   </div>
  </section>
  <div className="credibility"><div className="marquee-window"><div className="marquee-track">{[0,1].map(copy=><ul key={copy} aria-hidden={copy===1?true:undefined}>{[t.skills[1],t.skills[0],t.skills[6],'React · TypeScript · JavaScript · CSS',t.experience,t.featured,t.skills[3]].map(item=><li key={item}>{item}<span className="marquee-magic" aria-hidden="true">✦</span></li>)}</ul>)}</div></div></div>

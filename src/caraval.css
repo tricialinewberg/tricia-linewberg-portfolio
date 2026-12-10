@@ -374,3 +374,55 @@ body:has(.project-dialog[open]){overflow:hidden}
    preserving the original rounded card and its complete content. */
 .dialog--bitcoin-credit .dialog-art .asset{width:100%;max-width:560px;height:auto;overflow:visible}
 .dialog--bitcoin-credit .dialog-art .asset img{display:block;width:100%;height:auto;max-height:none;clip-path:inset(1px round 4% / 6%);border-radius:4% / 6%}
+
+/* Caraval opening — isolated preview, no changes to project layout. */
+.hero{position:relative;isolation:isolate;overflow:hidden;background-color:#28192f;background-image:radial-gradient(ellipse at 76% 43%,#72515d 0%,#42283f 30%,transparent 62%),radial-gradient(ellipse at 12% 100%,#43263f,transparent 58%),linear-gradient(120deg,#1c1426,#2a1a30 58%,#201522);color:#f6f1e7;--tella-hover:#f5dba0;--tella-soft:#4b304b;--tella-action:#e8c889;border-bottom:1px solid #b58a4c}
+.hero .hero-inner{position:relative;z-index:1;padding-block:clamp(52px,7vw,104px);align-items:center}
+.hero .hero-copy{position:relative;z-index:2}
+.hero .welcome{color:#e5c58b;font-weight:500;display:flex;align-items:center;gap:12px}
+.hero .welcome::before{content:"";width:28px;height:1px;background:#d1ad72}
+.hero h1{font-size:clamp(2.65rem,5.3vw,5.2rem);line-height:1.04;margin-top:18px;max-width:16ch}
+.hero .designer-name{color:#faf3e7;font-weight:600;background:none}
+.hero .designer-name em{color:#ebc985;font-style:italic;font-weight:500}
+.hero .hero-role{color:#fff4e6;margin-top:28px;font-weight:600}
+.hero .hero-subtitle{color:#e2d4e1;font-weight:400;max-width:44ch;margin-top:12px}
+.hero-atmosphere{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.hero-atmosphere::before{content:"";position:absolute;inset:15px;border:1px solid #c39b6040;mask-image:linear-gradient(90deg,#000,transparent 46%,#000)}
+.hero-atmosphere::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(110deg,transparent 0 78px,#e9ca9210 79px,transparent 80px 160px);opacity:.22;mask-image:radial-gradient(ellipse at 80% 40%,#000,transparent 70%)}
+.hero-orbit{position:absolute;display:block;border:1px solid #e6bf7440;border-radius:50%;width:min(65vw,850px);aspect-ratio:1;right:-3%;top:50%;transform:translateY(-50%)}
+.hero-orbit-two{width:min(58vw,750px);right:0%;border-style:dashed;opacity:.55}
+.hero-star{position:absolute;color:#f4d49a;font-style:normal;font-size:14px;text-shadow:0 0 14px #e8b96b;animation:hero-starlight 5s ease-in-out infinite}
+.hero-star-0{left:7%;top:12%;font-size:12px;animation-delay:0s}
+.hero-star-1{left:18%;top:84%;font-size:9px;animation-delay:0.47s}
+.hero-star-2{left:40%;top:10%;font-size:8px;animation-delay:0.94s}
+.hero-star-3{left:54%;top:79%;font-size:14px;animation-delay:1.41s}
+.hero-star-4{left:59%;top:19%;font-size:10px;animation-delay:1.88s}
+.hero-star-5{left:65%;top:8%;font-size:20px;animation-delay:2.3499999999999996s}
+.hero-star-6{left:87%;top:11%;font-size:10px;animation-delay:2.82s}
+.hero-star-7{left:94%;top:29%;font-size:23px;animation-delay:3.29s}
+.hero-star-8{left:92%;top:78%;font-size:12px;animation-delay:3.76s}
+.hero-star-9{left:58%;top:90%;font-size:9px;animation-delay:4.2299999999999995s}
+.hero-star-10{left:78%;top:93%;font-size:15px;animation-delay:4.699999999999999s}
+.hero-star-11{left:12%;top:52%;font-size:8px;animation-delay:5.17s}
+@keyframes hero-starlight{0%,100%{opacity:.35}50%{opacity:.9}}
+.hero .portrait{isolation:isolate;overflow:visible;justify-self:center;padding:9px;border:1px solid #e4c17b;border-radius:48% 48% 14px 14px;background:#28192f;box-shadow:0 0 0 5px #28192f,0 0 0 6px #c99c5d80,0 0 65px #d6a96736,0 22px 55px #0c071a77}
+.hero .portrait::after{content:"";position:absolute;inset:-13px;border:1px solid #c99c5d55;border-radius:48% 48% 18px 18px;pointer-events:none}
+.hero .portrait .asset{overflow:hidden;border-radius:48% 48% 8px 8px}
+.portrait-crown,.portrait-foot{position:absolute;z-index:3;color:#f0d196;background:#352239;line-height:1;text-shadow:0 0 14px #edc481;font-size:25px;left:50%;transform:translateX(-50%);padding:0 8px}
+.portrait-crown{top:-20px}.portrait-foot{bottom:-19px;font-size:18px}
+.hero .ticket{position:relative;margin-top:30px;box-shadow:0 8px 30px #d2a65330,inset 0 0 0 1px #f8e5b6;color:#302015;background:linear-gradient(112deg,#b48136,#f6e2ad 28%,#d4aa59 48%,#f8e5b8 66%,#b58239);transition:transform .2s,box-shadow .2s}
+.hero .ticket:hover{transform:translateY(-3px);box-shadow:0 10px 38px #e5b85c55,inset 0 0 0 1px #fff2c8}
+.hero .ticket:focus-visible{outline:2px solid #fff1ce;outline-offset:5px}
+.hero .ticket-label{color:#352419;letter-spacing:.19em}
+@media(min-width:850px){.hero .hero-inner{min-height:640px}.hero .portrait{max-width:440px}}
+@media(max-width:849px){.hero .hero-inner{gap:48px}.hero h1{margin-inline:auto}.hero .welcome{justify-content:center}.hero .welcome::before{display:none}.hero .hero-subtitle{margin-inline:auto}.hero-orbit{width:95vw;right:2%;top:73%}.hero-orbit-two{width:85vw;right:7%}.hero .portrait{max-width:min(76vw,340px)}.hero .hero-copy{text-align:center}.hero .ticket{margin-inline:auto}}
+@media(max-width:380px){.hero h1{font-size:2.35rem}.hero .hero-inner{padding-block:40px 54px}.hero-atmosphere::before{inset:8px}}
+@media(prefers-reduced-motion:no-preference){.hero .portrait{animation:caraval-portrait-enter .8s ease-out both}.hero .hero-copy{animation:caraval-copy-enter .65s ease-out both}}
+@keyframes caraval-portrait-enter{from{opacity:.6;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes caraval-copy-enter{from{opacity:.7;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.hero-star,.hero .portrait,.hero .hero-copy{animation:none!important}.hero .ticket{transition:none}}
+
+/* Genuine transparent ticket notches, revealing the atmospheric background. */
+.hero .ticket{--ticket-notch:12px;mask-image:radial-gradient(circle at 0 50%,transparent calc(var(--ticket-notch) - .4px),#000 var(--ticket-notch)),radial-gradient(circle at 100% 50%,transparent calc(var(--ticket-notch) - .4px),#000 var(--ticket-notch));mask-composite:intersect;-webkit-mask-composite:source-in;overflow:hidden}
+.hero .ticket::before,.hero .ticket::after{display:none!important}
+.hero .ticket:focus-visible{background:linear-gradient(112deg,#d2a65b,#fff0c8 28%,#e4bb70 48%,#fff0c8 66%,#d2a65b);box-shadow:inset 0 0 0 3px #765029}
