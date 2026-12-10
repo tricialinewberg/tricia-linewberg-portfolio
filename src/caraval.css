@@ -463,3 +463,7 @@ body:has(.project-dialog[open]){overflow:hidden}
 .works .works-editorial h2{margin:0 0 12px}
 .works .works-editorial .works-disciplines{font-size:clamp(.86rem,1.35vw,1rem);letter-spacing:.065em;color:#56455a}
 @media(max-width:599px){.works{padding-top:32px}.works .works-editorial{margin-bottom:28px}}
+
+/* Align the projects anchor with the beginning of its own background on mobile.
+   Cancel the global 2rem scroll padding only for this destination. */
+@media(max-width:849px){#projects{scroll-margin-top:-2rem}}
