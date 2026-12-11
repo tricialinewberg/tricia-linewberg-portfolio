@@ -551,3 +551,35 @@ body:has(.project-dialog[open]){overflow:hidden}
 .dialog--ifood-drone .ifood-preview-panel p{font-size:11px;line-height:1.35}
 .dialog--ifood-drone .ifood-preview-meta{font-size:10px}
 }
+
+/* Preserve the approved trajectory arch and awards; cinematic light only inside the trajectory. */
+.about .about-trajectory{isolation:isolate;overflow:hidden;background-color:#28192f;background-image:radial-gradient(ellipse at 76% 43%,#72515d 0%,#42283f 30%,transparent 62%),radial-gradient(ellipse at 12% 100%,#43263f,transparent 58%),linear-gradient(120deg,#1c1426,#2a1a30 58%,#201522);padding:clamp(34px,5vw,52px) 24px clamp(28px,4vw,40px)}
+.trajectory-stars{position:absolute;inset:0;pointer-events:none;z-index:-1}
+.trajectory-star{position:absolute;font-style:normal;color:#eac98b;text-shadow:0 0 12px #e8b96b;animation:hero-starlight 5s ease-in-out infinite}
+.trajectory-star-0{left:12%;top:28%;font-size:11px;animation-delay:0s}
+.trajectory-star-1{left:86%;top:25%;font-size:9px;animation-delay:0.63s}
+.trajectory-star-2{left:8%;top:72%;font-size:7px;animation-delay:1.26s}
+.trajectory-star-3{left:92%;top:69%;font-size:12px;animation-delay:1.8900000000000001s}
+.trajectory-star-4{left:22%;top:13%;font-size:6px;animation-delay:2.52s}
+.trajectory-star-5{left:75%;top:85%;font-size:7px;animation-delay:3.15s}
+.trajectory-star-6{left:16%;top:89%;font-size:8px;animation-delay:3.7800000000000002s}
+.trajectory-star-7{left:83%;top:12%;font-size:6px;animation-delay:4.41s}
+.about .trajectory-label{color:#f0d299}
+.about .about-trajectory strong{color:#fff7eb}
+.about .about-trajectory p{color:#f0d299}
+.about .competency-heading{margin:clamp(40px,5vw,64px) 0 24px}
+.about .skill-medallion{box-shadow:0 0 18px #d6a96718}
+/* Contact shares the gallery's continuous champagne canvas; no isolated card. */
+.contact{background:#f6f1e7;background-image:radial-gradient(ellipse 85% 460px at 100% 110px,#e8ca8d80,transparent 100%),radial-gradient(ellipse 85% 580px at 0% 620px,#ead0a34d,transparent 100%),linear-gradient(90deg,#f7f1e7 0%,#fcf8ef 42%,#efe0bf 100%);padding:clamp(32px,5vw,64px) 0 clamp(48px,7vw,84px)}
+.contact .contact-inner{background:none;border:0;outline:none;box-shadow:none;border-radius:0;padding:0;overflow:visible;max-width:960px;margin-inline:auto}
+.contact .contact-inner::before,.contact .contact-inner::after{content:none}
+.contact .contact-inner h2{font-size:clamp(3.5rem,8vw,7rem);line-height:1.02;color:#28192f;margin:0 auto 16px}
+.contact .contact-inner .contact-invitation{margin:0 auto clamp(24px,3vw,36px);line-height:1.65;color:#56455a}
+.contact .contact-links{gap:12px;max-width:560px}
+.contact .contact-links a{border-radius:999px;min-height:52px;background:linear-gradient(115deg,#28192f,#40273f);border-color:#b99559;color:#fff6e8;box-shadow:0 4px 12px #28192f18;transition:background .2s,box-shadow .2s,transform .16s}
+.contact .contact-links a svg{color:#e9c88a;flex:none}
+@media(hover:hover) and (pointer:fine){.contact .contact-links a:hover{background:linear-gradient(115deg,#33203a,#513749);color:#fff6e8;box-shadow:0 4px 20px #b18a4945;transform:translateY(-1px)}}
+.contact .contact-links a:focus-visible{outline:2px solid #765029;outline-offset:3px;background:#28192f;color:#fff6e8}
+.contact .contact-links a:active{transform:scale(.985)}
+@media(max-width:599px){.about .about-trajectory{padding:34px 16px 28px}.contact{padding:32px 0 48px}.contact .contact-inner{padding:0}.contact .contact-links{gap:10px}}
+@media(prefers-reduced-motion:reduce){.trajectory-star{animation:none!important}.contact .contact-links a{transition:none!important;transform:none!important}}
